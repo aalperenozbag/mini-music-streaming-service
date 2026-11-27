@@ -1,0 +1,110 @@
+import java.io.BufferedWriter;
+import java.io.IOException;
+
+final class SongLibrary {
+    private static final class Entry {
+        Song song;
+        Entry next;
+
+        Entry(Song song, Entry next) {
+            this.song = song;
+            this.next = next;
+        }
+    }
+
+    private Entry[] buckets = new Entry[16];
+    private int size;
+
+    int size() {
+        return size;
+    }
+
+    Song get(int id) {
+        return requireEntry(id).song;
+    }
+
+    void add(Song song) {
+        if (find(song.id()) != null) {
+            throw new IllegalArgumentException("Song ID " + song.id() + " already exists.");
+        }
+        if (size == buckets.length - buckets.length / 4) {
+            grow();
+        }
+        int index = bucket(song.id(), buckets.length);
+        buckets[index] = new Entry(song, buckets[index]);
+        size++;
+    }
+
+    void update(Song song) {
+        requireEntry(song.id()).song = song;
+    }
+
+    void remove(int id) {
+        int index = bucket(id, buckets.length);
+        Entry previous = null;
+        for (Entry entry = buckets[index]; entry != null; entry = entry.next) {
+            if (entry.song.id() == id) {
+                if (previous == null) {
+                    buckets[index] = entry.next;
+                } else {
+                    previous.next = entry.next;
+                }
+                size--;
+                return;
+            }
+            previous = entry;
+        }
+        throw missing(id);
+    }
+
+    void writeSongs(BufferedWriter writer) throws IOException {
+        for (Entry head : buckets) {
+            for (Entry entry = head; entry != null; entry = entry.next) {
+                writer.write("song " + SongText.format(entry.song));
+                writer.newLine();
+            }
+        }
+    }
+
+    private Entry requireEntry(int id) {
+        Entry entry = find(id);
+        if (entry == null) {
+            throw missing(id);
+        }
+        return entry;
+    }
+
+    private Entry find(int id) {
+        for (Entry entry = buckets[bucket(id, buckets.length)]; entry != null; entry = entry.next) {
+            if (entry.song.id() == id) {
+                return entry;
+            }
+        }
+        return null;
+    }
+
+    private void grow() {
+        Entry[] larger = new Entry[buckets.length * 2];
+        for (Entry head : buckets) {
+            Entry entry = head;
+            while (entry != null) {
+                Entry next = entry.next;
+                int index = bucket(entry.song.id(), larger.length);
+                entry.next = larger[index];
+                larger[index] = entry;
+                entry = next;
+            }
+        }
+        buckets = larger;
+    }
+
+    private static int bucket(int id, int capacity) {
+        int hash = id * 0x9E3779B9;
+        hash ^= hash >>> 16;
+        return hash & (capacity - 1);
+    }
+
+    private static IllegalArgumentException missing(int id) {
+        return new IllegalArgumentException("Song ID " + id + " was not found.");
+    }
+}

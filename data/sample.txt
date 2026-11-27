@@ -1,0 +1,5 @@
+MUSIC_STREAM_V1
+# Fictional songs for the Week 1 CLI walkthrough.
+song 101 "Northern Lights" "Ada Rivers" "Night Lines" 214 "Ambient" 7
+song 102 "Blue Station" "The Lanterns" "City Tracks" 187 "Indie Rock" 2
+song 103 "Rüzgâr" "Deniz Kaya" "Kıyı" 203 "Akustik" 0
