@@ -1,0 +1,62 @@
+final class Playlists {
+    private record NamedPlaylist(String name, Playlist playlist, NamedPlaylist next) {
+    }
+
+    private NamedPlaylist first;
+
+    void create(String name) {
+        if (name.isBlank()) {
+            throw new IllegalArgumentException("Playlist name cannot be blank.");
+        }
+        if (find(name) != null) {
+            throw new IllegalArgumentException("Playlist " + SongText.quote(name) + " already exists.");
+        }
+        first = new NamedPlaylist(name, new Playlist(), first);
+    }
+
+    Playlist get(String name) {
+        Playlist playlist = find(name);
+        if (playlist == null) {
+            throw new IllegalArgumentException("Playlist " + SongText.quote(name) + " was not found.");
+        }
+        return playlist;
+    }
+
+    void removeSong(int id, Player player) {
+        for (NamedPlaylist named = first; named != null; named = named.next()) {
+            Playlist playlist = named.playlist();
+            for (Playlist.Entry entry = playlist.first(); entry != null; ) {
+                Playlist.Entry next = entry.next();
+                if (entry.song().id() == id) {
+                    player.removeEntry(playlist, entry);
+                }
+                entry = next;
+            }
+        }
+        player.removeSingleSong(id);
+    }
+
+    int deduplicate(String name, Player player) {
+        Playlist playlist = get(name);
+        SongLibrary seen = new SongLibrary();
+        int removed = 0;
+        for (Playlist.Entry entry = playlist.first(); entry != null; ) {
+            Playlist.Entry next = entry.next();
+            if (!seen.addIfAbsent(entry.song())) {
+                player.removeEntry(playlist, entry);
+                removed++;
+            }
+            entry = next;
+        }
+        return removed;
+    }
+
+    private Playlist find(String name) {
+        for (NamedPlaylist named = first; named != null; named = named.next()) {
+            if (named.name().equals(name)) {
+                return named.playlist();
+            }
+        }
+        return null;
+    }
+}

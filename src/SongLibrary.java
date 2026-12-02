@@ -2,13 +2,17 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 
 final class SongLibrary {
-    private static final class Entry {
-        Song song;
-        Entry next;
+    static final class Entry {
+        private Song song;
+        private Entry next;
 
-        Entry(Song song, Entry next) {
+        private Entry(Song song, Entry next) {
             this.song = song;
             this.next = next;
+        }
+
+        Song song() {
+            return song;
         }
     }
 
@@ -20,12 +24,18 @@ final class SongLibrary {
     }
 
     Song get(int id) {
-        return requireEntry(id).song;
+        return reference(id).song();
     }
 
     void add(Song song) {
-        if (find(song.id()) != null) {
+        if (!addIfAbsent(song)) {
             throw new IllegalArgumentException("Song ID " + song.id() + " already exists.");
+        }
+    }
+
+    boolean addIfAbsent(Song song) {
+        if (find(song.id()) != null) {
+            return false;
         }
         if (size == buckets.length - buckets.length / 4) {
             grow();
@@ -33,10 +43,11 @@ final class SongLibrary {
         int index = bucket(song.id(), buckets.length);
         buckets[index] = new Entry(song, buckets[index]);
         size++;
+        return true;
     }
 
     void update(Song song) {
-        requireEntry(song.id()).song = song;
+        reference(song.id()).song = song;
     }
 
     void remove(int id) {
@@ -66,7 +77,7 @@ final class SongLibrary {
         }
     }
 
-    private Entry requireEntry(int id) {
+    Entry reference(int id) {
         Entry entry = find(id);
         if (entry == null) {
             throw missing(id);

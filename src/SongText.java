@@ -64,7 +64,7 @@ final class SongText {
         return positiveInt(field, "Song ID");
     }
 
-    private static int positiveInt(String field, String name) {
+    static int positiveInt(String field, String name) {
         int number;
         try {
             number = Integer.parseInt(field);
@@ -91,7 +91,7 @@ final class SongText {
                 + " " + song.playCount();
     }
 
-    private static String quote(String value) {
+    static String quote(String value) {
         return "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
     }
 }
