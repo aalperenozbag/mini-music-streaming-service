@@ -12,6 +12,10 @@ final class Playlist {
             return song.song();
         }
 
+        SongLibrary.Entry songReference() {
+            return song;
+        }
+
         Entry previous() {
             return previous;
         }
@@ -31,6 +35,10 @@ final class Playlist {
 
     Entry last() {
         return last;
+    }
+
+    int size() {
+        return size;
     }
 
     void append(SongLibrary.Entry song) {

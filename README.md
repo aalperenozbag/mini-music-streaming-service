@@ -1,6 +1,6 @@
 # Mini Music Streaming Service
 
-Weeks 1 and 2 of a Data Structures and Algorithms project. The command-line application manages a song catalogue, editable playlists, and simulated playback.
+Weeks 1 through 3 of a Data Structures and Algorithms project. The command-line application manages a song catalogue, editable playlists, simulated playback, and listening activity.
 
 ## Build and run
 
@@ -11,7 +11,7 @@ javac -encoding UTF-8 -d out src/*.java
 java -cp out Main data/sample.txt
 ~~~
 
-Omit the file argument to start with an empty catalogue. Type commands inside the application. See the [catalogue design](docs/week-1-design.md) and [playlist and playback design](docs/week-2-design.md).
+Omit the file argument to start with an empty catalogue. Type commands inside the application. See the [catalogue design](docs/week-1-design.md), [playlist and playback design](docs/week-2-design.md), and [shuffle and listening activity design](docs/week-3-design.md).
 
 ## Commands
 
@@ -20,9 +20,9 @@ Omit the file argument to start with an empty catalogue. Type commands inside th
 | add_song ID TITLE ARTIST ALBUM SECONDS GENRE [PLAY_COUNT] | Adds a new song. The default play count is 0. |
 | update_song ID TITLE ARTIST ALBUM SECONDS GENRE [PLAY_COUNT] | Replaces the metadata for an existing song. Omit the play count to preserve it. |
 | get_song ID | Displays the record in field order. |
-| remove_song ID | Removes the song from the catalogue and every occurrence from all playlists. |
-| load FILE | Validates the entire file, replaces the catalogue, and resets playlists and playback on success. |
-| save FILE | Writes the catalogue to a UTF-8 text file and replaces the target on success. |
+| remove_song ID | Removes the song from the catalogue, recent history, and every playlist. |
+| load FILE | Validates the file, replaces the catalogue, and resets playlists, playback, and listening activity on success. |
+| save FILE | Writes the catalogue, including song play counts, to a UTF-8 text file. |
 | help | Lists the commands. |
 | exit | Ends the session. End of input also exits. |
 
@@ -40,14 +40,48 @@ Use double quotes around names and paths containing spaces. Within a quoted fiel
 | merge_playlists DESTINATION SOURCE | Copies all source entries to the end of the destination in order. |
 | deduplicate_playlist NAME | Keeps the first occurrence of each song ID. |
 | play song ID | Starts a single song. |
-| play playlist NAME | Starts at the first entry of a playlist. |
+| play playlist NAME | Starts at the first entry in the selected playback order. |
 | pause | Toggles pause and resume. |
 | next / prev | Moves one entry and preserves the pause state. |
 | repeat on / repeat off | Enables or disables wrapping in both directions. |
+| shuffle on / shuffle off | Enables a shuffled playlist order or returns to the original order with the same entry selected. |
 
 Positions start at 1. Insertion at length plus one appends. A move from position 1 to 3 changes A, B, C, D to B, C, A, D.
 
-Playback uses the live playlist order. Moving the current entry keeps it selected. If an edit removes the current entry, playback selects the next surviving entry, or the previous one if there is no successor. An empty queue stops playback. Week 2 simulates playback in the terminal. File persistence covers songs.
+Moving the current entry keeps it selected. If an edit removes it, playback takes the next surviving entry in original playlist order, or the previous one if there is no successor. An empty queue stops playback. Editing the active playlist in shuffle mode starts a fresh pass from the selected entry. Repeat wraps around the current pass.
+
+### Listening activity
+
+| Command | Behavior |
+| --- | --- |
+| recent | Lists distinct recently played songs, newest first. |
+| recent SONG_ID | Checks if the ID is in recent history. |
+| listening_time artist NAME | Shows the total seconds credited to the exact artist name. |
+| listening_time genre NAME | Shows the total seconds credited to the exact genre name. |
+
+History keeps up to 20 songs by default. To set a different positive limit at startup, run:
+
+~~~text
+java -cp out Main --recent-capacity 2 data/sample.txt
+~~~
+
+The simulator records one play and credits the full song duration on play, next, or prev while playing. Moving while paused records only the final selection when playback resumes. Resuming an already counted song, changing modes, and edits to the playlist do not add time.
+
+With capacity 2 and the sample data, try:
+
+~~~text
+play song 101
+play song 102
+play song 101
+play song 103
+recent
+recent 102
+get_song 101
+listening_time artist "Ada Rivers"
+listening_time genre Ambient
+~~~
+
+History shows 103 and 101 in that order, and 102 has been evicted. Song 101 has nine total plays, including seven already in the file. Ada Rivers and Ambient each have 428 seconds in the current session.
 
 ## Playlist walkthrough
 

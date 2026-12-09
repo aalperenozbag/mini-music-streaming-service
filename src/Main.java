@@ -18,32 +18,62 @@ public final class Main {
     private static final String DEDUPLICATE = "deduplicate_playlist NAME";
     private static final String PLAY = "play song ID | play playlist NAME";
     private static final String REPEAT = "repeat on|off";
+    private static final String SHUFFLE = "shuffle on|off";
+    private static final String RECENT = "recent [SONG_ID]";
+    private static final String LISTENING_TIME = "listening_time artist|genre NAME";
+    private static final int DEFAULT_RECENT_CAPACITY = 20;
+    private static final String STARTUP = "java -cp out Main [--recent-capacity N] [FILE]";
     private static final String HELP = String.join(System.lineSeparator(),
             ADD, UPDATE, "get_song ID", "remove_song ID",
             "create_playlist NAME", "show_playlist NAME", ADD_ENTRY, REMOVE_ENTRY,
             MOVE_ENTRY, MERGE, DEDUPLICATE, PLAY, "pause", "next", "prev", REPEAT,
+            SHUFFLE, RECENT, LISTENING_TIME,
             "load FILE", "save FILE", "help", "exit");
 
+    private final int recentCapacity;
     private SongLibrary library = new SongLibrary();
     private Playlists playlists = new Playlists();
-    private Player player = new Player();
+    private ListeningActivity listening;
+    private Player player;
+
+    private Main(int recentCapacity) {
+        this.recentCapacity = recentCapacity;
+        listening = new ListeningActivity(recentCapacity);
+        player = new Player(listening);
+    }
 
     public static void main(String[] args) {
-        if (args.length > 1) {
-            System.err.println("Usage: java -cp out Main [FILE]");
+        int capacity = DEFAULT_RECENT_CAPACITY;
+        int fileIndex = 0;
+        try {
+            if (args.length > 0 && args[0].equals("--recent-capacity")) {
+                if (args.length < 2) {
+                    throw new IllegalArgumentException("Missing recent capacity.");
+                }
+                capacity = SongText.positiveInt(args[1], "Recent capacity");
+                fileIndex = 2;
+            }
+            if (args.length > fileIndex + 1
+                    || (args.length > fileIndex && args[fileIndex].startsWith("--"))) {
+                throw new IllegalArgumentException("Invalid startup arguments.");
+            }
+        } catch (IllegalArgumentException error) {
+            System.err.println("Error: " + error.getMessage());
+            System.err.println("Usage: " + STARTUP);
             System.exit(2);
+            return;
         }
 
-        Main cli = new Main();
-        if (args.length == 1) {
+        Main cli = new Main(capacity);
+        if (args.length > fileIndex) {
             try {
-                cli.load(args[0]);
+                cli.load(args[fileIndex]);
             } catch (IOException | IllegalArgumentException error) {
                 System.err.println("Error: " + error.getMessage());
                 System.exit(1);
+                return;
             }
         }
-
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(System.in, System.console() == null
                         ? StandardCharsets.UTF_8 : System.console().charset()))) {
@@ -100,6 +130,7 @@ public final class Main {
                 int id = SongText.songId(fields[1]);
                 library.remove(id);
                 playlists.removeSong(id, player);
+                listening.recent().remove(id);
                 OUTPUT.println("Removed song " + id + ".");
             }
             case "create_playlist" -> {
@@ -120,6 +151,7 @@ public final class Main {
                 } else {
                     playlist.insert(song, SongText.positiveInt(fields[3], "Position"));
                 }
+                player.playlistChanged(playlist);
                 OUTPUT.println("Added song " + song.song().id() + " to " + SongText.quote(fields[1]) + ".");
             }
             case "remove_from_playlist" -> {
@@ -127,6 +159,7 @@ public final class Main {
                 Playlist playlist = playlists.get(fields[1]);
                 int position = SongText.positiveInt(fields[2], "Position");
                 player.removeEntry(playlist, playlist.entryAt(position));
+                player.playlistChanged(playlist);
                 OUTPUT.println("Removed entry at position " + position + ".");
             }
             case "move_in_playlist" -> {
@@ -135,11 +168,18 @@ public final class Main {
                 int from = SongText.positiveInt(fields[2], "Source position");
                 int to = SongText.positiveInt(fields[3], "Destination position");
                 playlist.move(from, to);
+                if (from != to) {
+                    player.playlistChanged(playlist);
+                }
                 OUTPUT.println("Moved entry from position " + from + " to " + to + ".");
             }
             case "merge_playlists" -> {
                 requireLength(fields, 3, 3, MERGE);
-                int count = playlists.get(fields[1]).appendFrom(playlists.get(fields[2]));
+                Playlist destination = playlists.get(fields[1]);
+                int count = destination.appendFrom(playlists.get(fields[2]));
+                if (count > 0) {
+                    player.playlistChanged(destination);
+                }
                 OUTPUT.println("Appended " + count + " playlist entries.");
             }
             case "deduplicate_playlist" -> {
@@ -168,11 +208,36 @@ public final class Main {
             }
             case "repeat" -> {
                 requireLength(fields, 2, 2, REPEAT);
-                if (!fields[1].equals("on") && !fields[1].equals("off")) {
-                    throw new IllegalArgumentException("Usage: " + REPEAT);
-                }
-                player.setRepeat(fields[1].equals("on"));
+                player.setRepeat(parseToggle(fields[1], REPEAT));
                 OUTPUT.println("Repeat " + fields[1] + ".");
+            }
+            case "shuffle" -> {
+                requireLength(fields, 2, 2, SHUFFLE);
+                player.setShuffle(parseToggle(fields[1], SHUFFLE));
+                OUTPUT.println("Shuffle " + fields[1] + ".");
+            }
+            case "recent" -> {
+                requireLength(fields, 1, 2, RECENT);
+                if (fields.length == 2) {
+                    int id = SongText.songId(fields[1]);
+                    boolean played = listening.recent().contains(id);
+                    OUTPUT.println("Song " + id + (played ? " was played recently." : " was not played recently."));
+                } else {
+                    showRecent();
+                }
+            }
+            case "listening_time" -> {
+                requireLength(fields, 3, 3, LISTENING_TIME);
+                boolean byArtist = switch (fields[1]) {
+                    case "artist" -> true;
+                    case "genre" -> false;
+                    default -> throw new IllegalArgumentException("Usage: " + LISTENING_TIME);
+                };
+                if (fields[2].isBlank()) {
+                    throw new IllegalArgumentException("Artist or genre name cannot be blank.");
+                }
+                long seconds = listening.seconds(byArtist, fields[2]);
+                OUTPUT.println(SongText.quote(fields[2]) + ": " + seconds + " second(s).");
             }
             case "load" -> {
                 requireLength(fields, 2, 2, "load FILE");
@@ -199,7 +264,8 @@ public final class Main {
     private void load(String filename) throws IOException {
         library = CatalogFile.load(Path.of(filename));
         playlists = new Playlists();
-        player = new Player();
+        listening = new ListeningActivity(recentCapacity);
+        player = new Player(listening);
         OUTPUT.println("Loaded " + library.size() + " song(s).");
     }
 
@@ -217,6 +283,25 @@ public final class Main {
     private void showPlayback() {
         String status = player.isPaused() ? "Paused: " : "Playing: ";
         OUTPUT.println(status + playbackLabel(player.currentSong()));
+    }
+
+    private void showRecent() {
+        RecentHistory.Entry first = listening.recent().first();
+        if (first == null) {
+            OUTPUT.println("No recently played songs.");
+            return;
+        }
+        for (RecentHistory.Entry entry = first; entry != null; entry = entry.next()) {
+            OUTPUT.println(playbackLabel(entry.song()));
+        }
+    }
+
+    private static boolean parseToggle(String value, String usage) {
+        return switch (value) {
+            case "on" -> true;
+            case "off" -> false;
+            default -> throw new IllegalArgumentException("Usage: " + usage);
+        };
     }
 
     private static String playbackLabel(Song song) {

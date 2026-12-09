@@ -25,12 +25,17 @@ final class Playlists {
     void removeSong(int id, Player player) {
         for (NamedPlaylist named = first; named != null; named = named.next()) {
             Playlist playlist = named.playlist();
+            boolean changed = false;
             for (Playlist.Entry entry = playlist.first(); entry != null; ) {
                 Playlist.Entry next = entry.next();
                 if (entry.song().id() == id) {
                     player.removeEntry(playlist, entry);
+                    changed = true;
                 }
                 entry = next;
+            }
+            if (changed) {
+                player.playlistChanged(playlist);
             }
         }
         player.removeSingleSong(id);
@@ -47,6 +52,9 @@ final class Playlists {
                 removed++;
             }
             entry = next;
+        }
+        if (removed > 0) {
+            player.playlistChanged(playlist);
         }
         return removed;
     }

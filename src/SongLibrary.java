@@ -14,6 +14,13 @@ final class SongLibrary {
         Song song() {
             return song;
         }
+
+        void recordPlay() {
+            if (song.playCount() < Long.MAX_VALUE) {
+                song = new Song(song.id(), song.title(), song.artist(), song.album(),
+                        song.durationSeconds(), song.genre(), song.playCount() + 1);
+            }
+        }
     }
 
     private Entry[] buckets = new Entry[16];
