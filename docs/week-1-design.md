@@ -2,13 +2,13 @@
 
 ## Song fields and validation
 
-The ID and duration in seconds are positive 32-bit integers. Titles, artists, albums, and genres must contain a non-whitespace character. The play count is a nonnegative 64-bit integer. The immutable song record holds the seven fields. Update replaces the record under the same ID, which keeps future references by ID stable.
+The ID and duration in seconds are positive 32-bit integers. Titles, artists, albums, and genres must contain a non-whitespace character. The play count is a nonnegative 64-bit integer. A song has a fixed ID. Updating metadata changes the fields on the existing song object, so playlist and history entries continue to point to the same song.
 
 Duplicate IDs produce “Song ID N already exists.” A missing ID produces “Song ID N was not found.” Invalid field values, incorrect argument counts, and unmatched quotes produce specific errors. Validation runs before catalogue changes.
 
 ## Hash table
 
-The table starts with 16 buckets in a fixed-size array. Each bucket holds a singly linked chain. The bucket index comes from multiplying the ID by an odd constant, mixing the upper bits into the lower bits, and masking to the current capacity. Growth doubles the bucket count before an insertion would exceed a load factor of 0.75. Rehashing relinks the existing entries into the new array. A removal keeps the current capacity, so subsequent insertions can reuse it.
+The catalogue uses the same hash table implementation as recent history and listening totals. The table starts with 16 buckets in a fixed-size array. Each bucket holds a singly linked chain. The bucket index comes from multiplying the key's hash code by an odd constant, mixing the upper bits into the lower bits, and masking to the current capacity. Growth doubles the bucket count before an insertion would exceed a load factor of 0.75. Rehashing relinks the existing entries into the new array. A removal keeps the current capacity, so subsequent insertions can reuse it.
 
 | Operation | Best | Expected | Worst | Additional space |
 | --- | --- | --- | --- | --- |

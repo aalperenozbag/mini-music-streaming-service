@@ -1,4 +1,9 @@
 final class HashTable<K, V> {
+    @FunctionalInterface
+    interface ValueVisitor<V, E extends Exception> {
+        void visit(V value) throws E;
+    }
+
     private static final class Entry<K, V> {
         private final K key;
         private final V value;
@@ -13,6 +18,18 @@ final class HashTable<K, V> {
 
     private Entry<K, V>[] buckets = newBuckets(16);
     private int size;
+
+    int size() {
+        return size;
+    }
+
+    <E extends Exception> void forEachValue(ValueVisitor<V, E> visitor) throws E {
+        for (Entry<K, V> head : buckets) {
+            for (Entry<K, V> entry = head; entry != null; entry = entry.next) {
+                visitor.visit(entry.value);
+            }
+        }
+    }
 
     V get(K key) {
         for (Entry<K, V> entry = buckets[bucket(key, buckets.length)];

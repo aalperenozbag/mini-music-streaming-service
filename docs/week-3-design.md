@@ -10,7 +10,7 @@ Shuffling the original linked nodes would require reconstructing the original or
 
 ## Recent history
 
-A hash table maps song IDs to nodes in a doubly linked list. The head is the most recent distinct song and the tail is the least recent. Recording an existing ID moves its node to the head. Recording a new ID at capacity evicts the tail and removes its hash entry. Deleting a catalogue song removes it from recent history, including when the same ID is independently added later. Nodes refer to live catalogue entries so display uses current metadata.
+A hash table maps song IDs to nodes in a doubly linked list. The head is the most recent distinct song and the tail is the least recent. Recording an existing ID moves its node to the head. Recording a new ID at capacity evicts the tail and removes its hash entry. Deleting a catalogue song removes it from recent history, including when the same ID is independently added later. Each history node points to the song object, so display uses current metadata.
 
 A list alone would require a linear membership search on every replay. A fixed ring would make tail eviction simple, but moving a replay to the front could shift multiple entries. The linked list and hash table support both operations with expected constant time lookup and constant time relinking.
 

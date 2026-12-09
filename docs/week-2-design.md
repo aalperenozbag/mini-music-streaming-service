@@ -2,11 +2,11 @@
 
 ## Playlist entries
 
-Each occurrence has its own node with a previous link, a next link, and a reference to the song catalogue entry. Two occurrences can share a song reference and still occupy distinct positions. The catalogue keeps the reference stable when song metadata is updated or when the hash table grows. The playlist stores its first and last entries and its size.
+Each occurrence has its own node with a previous link, a next link, and a reference to a song. Two occurrences can share a song reference and still occupy distinct positions. The reference stays the same when song metadata is updated or when the hash table grows. The playlist stores its first and last entries and its size.
 
 A positional lookup starts at the nearer end. Once the program has the relevant nodes, insertion and removal change a fixed number of links. Moving an entry first locates both positions, then unlinks and reinserts the same node. The destination denotes the final one-based position. Keeping the node preserves the current playback position when that entry moves.
 
-Merge appends copies of the source nodes in order and preserves duplicates. Merging a playlist into itself appends one copy of its original sequence. Deduplication scans from the front and uses a temporary instance of the catalogue hash table to record IDs already seen. Its entries share the existing immutable song records. A later occurrence of the same ID is removed in place.
+Merge appends copies of the source nodes in order and preserves duplicates. Merging a playlist into itself appends one copy of its original sequence. Deduplication scans from the front and uses a temporary hash table to mark IDs already seen. A later occurrence of the same ID is removed in place.
 
 The name registry is a singly linked list of names and playlist references. It checks names by exact match. A hash table keyed by name could reduce lookup time with many playlists. The linked registry keeps the first implementation small and supports a single traversal across all playlists for catalogue deletions.
 

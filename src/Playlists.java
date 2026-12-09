@@ -43,11 +43,14 @@ final class Playlists {
 
     int deduplicate(String name, Player player) {
         Playlist playlist = get(name);
-        SongLibrary seen = new SongLibrary();
+        HashTable<Integer, Boolean> seen = new HashTable<>();
         int removed = 0;
         for (Playlist.Entry entry = playlist.first(); entry != null; ) {
             Playlist.Entry next = entry.next();
-            if (!seen.addIfAbsent(entry.song())) {
+            int id = entry.song().id();
+            if (seen.get(id) == null) {
+                seen.insert(id, true);
+            } else {
                 player.removeEntry(playlist, entry);
                 removed++;
             }

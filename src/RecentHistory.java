@@ -1,15 +1,15 @@
 final class RecentHistory {
     static final class Entry {
-        private final SongLibrary.Entry song;
+        private final Song song;
         private Entry previous;
         private Entry next;
 
-        private Entry(SongLibrary.Entry song) {
+        private Entry(Song song) {
             this.song = song;
         }
 
         Song song() {
-            return song.song();
+            return song;
         }
 
         Entry next() {
@@ -21,7 +21,6 @@ final class RecentHistory {
     private final HashTable<Integer, Entry> byId = new HashTable<>();
     private Entry first;
     private Entry last;
-    private int size;
 
     RecentHistory(int capacity) {
         this.capacity = capacity;
@@ -35,18 +34,17 @@ final class RecentHistory {
         return byId.get(id) != null;
     }
 
-    void record(SongLibrary.Entry song) {
-        int id = song.song().id();
+    void record(Song song) {
+        int id = song.id();
         Entry entry = byId.get(id);
         if (entry != null) {
             unlink(entry);
         } else {
-            if (size == capacity) {
+            if (byId.size() == capacity) {
                 remove(last.song().id());
             }
             entry = new Entry(song);
             byId.insert(id, entry);
-            size++;
         }
         entry.next = first;
         if (first == null) {
@@ -61,7 +59,6 @@ final class RecentHistory {
         Entry entry = byId.remove(id);
         if (entry != null) {
             unlink(entry);
-            size--;
         }
     }
 

@@ -145,14 +145,14 @@ public final class Main {
             case "add_to_playlist" -> {
                 requireLength(fields, 3, 4, ADD_ENTRY);
                 Playlist playlist = playlists.get(fields[1]);
-                SongLibrary.Entry song = library.reference(SongText.songId(fields[2]));
+                Song song = library.get(SongText.songId(fields[2]));
                 if (fields.length == 3) {
                     playlist.append(song);
                 } else {
                     playlist.insert(song, SongText.positiveInt(fields[3], "Position"));
                 }
                 player.playlistChanged(playlist);
-                OUTPUT.println("Added song " + song.song().id() + " to " + SongText.quote(fields[1]) + ".");
+                OUTPUT.println("Added song " + song.id() + " to " + SongText.quote(fields[1]) + ".");
             }
             case "remove_from_playlist" -> {
                 requireLength(fields, 3, 3, REMOVE_ENTRY);
@@ -190,7 +190,7 @@ public final class Main {
             case "play" -> {
                 requireLength(fields, 3, 3, PLAY);
                 switch (fields[1]) {
-                    case "song" -> player.play(library.reference(SongText.songId(fields[2])));
+                    case "song" -> player.play(library.get(SongText.songId(fields[2])));
                     case "playlist" -> player.play(playlists.get(fields[2]));
                     default -> throw new IllegalArgumentException("Usage: " + PLAY);
                 }

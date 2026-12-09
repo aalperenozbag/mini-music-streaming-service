@@ -1,18 +1,14 @@
 final class Playlist {
     static final class Entry {
-        private final SongLibrary.Entry song;
+        private final Song song;
         private Entry previous;
         private Entry next;
 
-        private Entry(SongLibrary.Entry song) {
+        private Entry(Song song) {
             this.song = song;
         }
 
         Song song() {
-            return song.song();
-        }
-
-        SongLibrary.Entry songReference() {
             return song;
         }
 
@@ -41,11 +37,11 @@ final class Playlist {
         return size;
     }
 
-    void append(SongLibrary.Entry song) {
+    void append(Song song) {
         insertBefore(new Entry(song), null);
     }
 
-    void insert(SongLibrary.Entry song, int position) {
+    void insert(Song song, int position) {
         if (position == size + 1) {
             append(song);
         } else {

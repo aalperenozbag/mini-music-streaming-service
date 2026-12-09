@@ -20,10 +20,9 @@ final class ListeningActivity {
         return total == null ? 0 : total.seconds;
     }
 
-    void record(SongLibrary.Entry entry) {
-        Song song = entry.song();
-        entry.recordPlay();
-        recent.record(entry);
+    void record(Song song) {
+        song.recordPlay();
+        recent.record(song);
         addSeconds(artists, song.artist(), song.durationSeconds());
         addSeconds(genres, song.genre(), song.durationSeconds());
     }

@@ -13,6 +13,12 @@ java -cp out Main data/sample.txt
 
 Omit the file argument to start with an empty catalogue. Type commands inside the application. See the [catalogue design](docs/week-1-design.md), [playlist and playback design](docs/week-2-design.md), and [shuffle and listening activity design](docs/week-3-design.md).
 
+## Where to start in the code
+
+1. Follow `add_song` in `Main.java`. It reads the command and calls `SongLibrary.add`, which stores the song in `HashTable` under its ID.
+2. Follow `add_to_playlist` into `Playlist.java`. Each new playlist node points to a song and to its two neighbors. Draw a list of three nodes and trace what changes when the middle one is removed.
+3. Follow `next` into `Player.java`. In normal order, the player follows the next link. With shuffle on, it advances one position in an array of playlist nodes. `ListeningActivity` updates the count, recent history, and time totals when a play is recorded.
+
 ## Commands
 
 | Command | Behavior |

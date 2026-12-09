@@ -2,7 +2,7 @@ final class Player {
     private final ListeningActivity listening;
     private Playlist queue;
     private Playlist.Entry current;
-    private SongLibrary.Entry single;
+    private Song single;
     private boolean paused;
     private boolean pendingPlay;
     private boolean repeat;
@@ -30,7 +30,7 @@ final class Player {
         recordSelection();
     }
 
-    void play(SongLibrary.Entry song) {
+    void play(Song song) {
         queue = null;
         current = null;
         single = song;
@@ -99,7 +99,7 @@ final class Player {
     }
 
     Song currentSong() {
-        return current == null ? single.song() : current.song();
+        return current == null ? single : current.song();
     }
 
     boolean isPaused() {
@@ -118,7 +118,7 @@ final class Player {
     }
 
     void removeSingleSong(int id) {
-        if (single != null && single.song().id() == id) {
+        if (single != null && single.id() == id) {
             stop();
         }
     }
@@ -158,7 +158,7 @@ final class Player {
     private void recordSelection() {
         pendingPlay = paused;
         if (!paused) {
-            listening.record(single == null ? current.songReference() : single);
+            listening.record(single == null ? current.song() : single);
         }
     }
 
