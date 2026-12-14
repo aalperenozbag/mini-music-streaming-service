@@ -1,3 +1,5 @@
+package music;
+
 final class SongText {
     private SongText() {
     }

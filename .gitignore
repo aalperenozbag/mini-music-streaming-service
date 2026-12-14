@@ -1,3 +1,7 @@
-/out/
+/build/
+/dist/
+/nbproject/private/
 /data/local-*
 *.class
+
+/out/

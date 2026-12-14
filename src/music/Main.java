@@ -1,3 +1,5 @@
+package music;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -22,12 +24,13 @@ public final class Main {
     private static final String RECENT = "recent [SONG_ID]";
     private static final String LISTENING_TIME = "listening_time artist|genre NAME";
     private static final int DEFAULT_RECENT_CAPACITY = 20;
-    private static final String STARTUP = "java -cp out Main [--recent-capacity N] [FILE]";
+    private static final String STARTUP = "java -jar dist/MiniMusic.jar [--recent-capacity N] [FILE]";
     private static final String HELP = String.join(System.lineSeparator(),
             ADD, UPDATE, "get_song ID", "remove_song ID",
             "create_playlist NAME", "show_playlist NAME", ADD_ENTRY, REMOVE_ENTRY,
             MOVE_ENTRY, MERGE, DEDUPLICATE, PLAY, "pause", "next", "prev", REPEAT,
             SHUFFLE, RECENT, LISTENING_TIME,
+            "search title|artist|genre TEXT", "autocomplete PREFIX", "top_songs [GENRE]",
             "load FILE", "save FILE", "help", "exit");
 
     private final int recentCapacity;
@@ -38,7 +41,7 @@ public final class Main {
 
     private Main(int recentCapacity) {
         this.recentCapacity = recentCapacity;
-        listening = new ListeningActivity(recentCapacity);
+        listening = new ListeningActivity(library, recentCapacity);
         player = new Player(listening);
     }
 
@@ -239,13 +242,38 @@ public final class Main {
                 long seconds = listening.seconds(byArtist, fields[2]);
                 OUTPUT.println(SongText.quote(fields[2]) + ": " + seconds + " second(s).");
             }
+            case "search" -> {
+                requireLength(fields, 3, 3, "search title|artist|genre TEXT");
+                int count = library.indexes().search(fields[1], fields[2],
+                        song -> OUTPUT.println(SongText.format(song)));
+                if (count == 0) {
+                    OUTPUT.println("No matching songs.");
+                }
+            }
+            case "autocomplete" -> {
+                requireLength(fields, 2, 2, "autocomplete PREFIX");
+                int count = library.indexes().autocomplete(fields[1],
+                        song -> OUTPUT.println(song.id() + " " + SongText.quote(song.title())));
+                if (count == 0) {
+                    OUTPUT.println("No matching titles.");
+                }
+            }
+            case "top_songs" -> {
+                requireLength(fields, 1, 2, "top_songs [GENRE]");
+                String genre = fields.length == 2 ? fields[1] : null;
+                int count = library.indexes().top(genre,
+                        song -> OUTPUT.println(song.playCount() + " play(s): " + playbackLabel(song)));
+                if (count == 0) {
+                    OUTPUT.println("No songs to rank.");
+                }
+            }
             case "load" -> {
                 requireLength(fields, 2, 2, "load FILE");
                 load(fields[1]);
             }
             case "save" -> {
                 requireLength(fields, 2, 2, "save FILE");
-                CatalogFile.save(Path.of(fields[1]), library);
+                CatalogFile.save(Path.of(fields[1]), library, playlists, listening);
                 OUTPUT.println("Saved " + library.size() + " song(s).");
             }
             case "help" -> {
@@ -262,9 +290,10 @@ public final class Main {
     }
 
     private void load(String filename) throws IOException {
-        library = CatalogFile.load(Path.of(filename));
-        playlists = new Playlists();
-        listening = new ListeningActivity(recentCapacity);
+        CatalogFile.State saved = CatalogFile.load(Path.of(filename), recentCapacity);
+        library = saved.library();
+        playlists = saved.playlists();
+        listening = saved.listening();
         player = new Player(listening);
         OUTPUT.println("Loaded " + library.size() + " song(s).");
     }

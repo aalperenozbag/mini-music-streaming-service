@@ -1,3 +1,5 @@
+package music;
+
 final class Player {
     private final ListeningActivity listening;
     private Playlist queue;

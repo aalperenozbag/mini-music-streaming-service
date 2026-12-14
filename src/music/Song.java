@@ -1,3 +1,5 @@
+package music;
+
 final class Song {
     private final int id;
     private String title;

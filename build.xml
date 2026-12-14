@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="mini-music-streaming-service" default="jar" basedir=".">
+    <target name="compile">
+        <mkdir dir="build/classes"/>
+        <javac srcdir="src" destdir="build/classes" release="17"
+               encoding="UTF-8" includeantruntime="false"/>
+    </target>
+    <target name="jar" depends="compile">
+        <mkdir dir="dist"/>
+        <jar destfile="dist/MiniMusic.jar" basedir="build/classes">
+            <manifest><attribute name="Main-Class" value="music.Main"/></manifest>
+        </jar>
+    </target>
+    <target name="run" depends="compile">
+        <java classname="music.Main" classpath="build/classes" dir="." fork="true" failonerror="true">
+            <jvmarg value="-Dfile.encoding=UTF-8"/>
+            <arg value="data/sample.txt"/>
+        </java>
+    </target>
+    <target name="clean">
+        <delete dir="build"/>
+        <delete dir="dist"/>
+    </target>
+    <target name="rebuild" depends="clean,jar"/>
+</project>

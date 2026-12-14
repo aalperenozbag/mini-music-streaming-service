@@ -1,3 +1,5 @@
+package music;
+
 final class Playlist {
     static final class Entry {
         private final Song song;

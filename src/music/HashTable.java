@@ -1,3 +1,5 @@
+package music;
+
 final class HashTable<K, V> {
     @FunctionalInterface
     interface ValueVisitor<V, E extends Exception> {

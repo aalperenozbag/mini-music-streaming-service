@@ -1,3 +1,8 @@
+package music;
+
+import java.io.BufferedWriter;
+import java.io.IOException;
+
 final class Playlists {
     private record NamedPlaylist(String name, Playlist playlist, NamedPlaylist next) {
     }
@@ -20,6 +25,18 @@ final class Playlists {
             throw new IllegalArgumentException("Playlist " + SongText.quote(name) + " was not found.");
         }
         return playlist;
+    }
+
+    void write(BufferedWriter writer) throws IOException {
+        for (NamedPlaylist named = first; named != null; named = named.next()) {
+            String name = SongText.quote(named.name());
+            writer.write("playlist " + name);
+            writer.newLine();
+            for (Playlist.Entry entry = named.playlist().first(); entry != null; entry = entry.next()) {
+                writer.write("entry " + name + " " + entry.song().id());
+                writer.newLine();
+            }
+        }
     }
 
     void removeSong(int id, Player player) {

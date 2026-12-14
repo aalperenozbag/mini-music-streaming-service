@@ -1,8 +1,15 @@
+package music;
+
 import java.io.BufferedWriter;
 import java.io.IOException;
 
 final class SongLibrary {
     private final HashTable<Integer, Song> songs = new HashTable<>();
+    private final SongIndexes indexes = new SongIndexes();
+
+    SongIndexes indexes() {
+        return indexes;
+    }
 
     int size() {
         return songs.size();
@@ -21,16 +28,28 @@ final class SongLibrary {
             throw new IllegalArgumentException("Song ID " + song.id() + " already exists.");
         }
         songs.insert(song.id(), song);
+        indexes.add(song);
     }
 
     void update(Song song) {
-        get(song.id()).copyDetailsFrom(song);
+        Song existing = get(song.id());
+        indexes.remove(existing);
+        existing.copyDetailsFrom(song);
+        indexes.add(existing);
     }
 
     void remove(int id) {
-        if (songs.remove(id) == null) {
+        Song removed = songs.remove(id);
+        if (removed == null) {
             throw missing(id);
         }
+        indexes.remove(removed);
+    }
+
+    void recordPlay(Song song) {
+        indexes.removeRank(song);
+        song.recordPlay();
+        indexes.addRank(song);
     }
 
     void writeSongs(BufferedWriter writer) throws IOException {

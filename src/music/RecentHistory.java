@@ -1,3 +1,8 @@
+package music;
+
+import java.io.BufferedWriter;
+import java.io.IOException;
+
 final class RecentHistory {
     static final class Entry {
         private final Song song;
@@ -32,6 +37,14 @@ final class RecentHistory {
 
     boolean contains(int id) {
         return byId.get(id) != null;
+    }
+
+    void write(BufferedWriter writer) throws IOException {
+        // Load uses record(), so write the oldest first.
+        for (Entry entry = last; entry != null; entry = entry.previous) {
+            writer.write("recent " + entry.song().id());
+            writer.newLine();
+        }
     }
 
     void record(Song song) {
