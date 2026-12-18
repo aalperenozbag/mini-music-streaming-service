@@ -4,10 +4,11 @@ add_to_playlist Demo 103
 play playlist Demo
 next
 recent
-search artist "Deniz Kaya"
-autocomplete "Rü"
+search artist Ashe
+autocomplete Stop
 top_songs
-listening_time genre Ambient
+listening_time genre Holiday
+top_songs Holiday
 save data/local-test-session.txt
 load data/local-test-session.txt
 show_playlist Demo

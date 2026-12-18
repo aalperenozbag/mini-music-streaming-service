@@ -1,84 +1,113 @@
 # Mini Music Streaming Service
 
-## NetBeans’te açma
+A Java command-line project for a Data Structures and Algorithms course. It simulates a music catalogue, playlists, playback, search, listening history and charts. The main data structures are implemented from scratch.
 
-1. ZIP dosyasını çıkar.
-2. NetBeans’te **File → Open Project** seçeneğini aç.
-3. İçinde **build.xml** ve **nbproject** bulunan **mini-music-streaming-service** klasörünü seç.
-4. Projeye sağ tıklayıp **Run** seç veya proje seçiliyken **F6** tuşuna bas. Komutları **Output** paneline yaz.
+## Getting started
 
-Derleme JDK 17 veya üstünü gerektirir. Ana sınıf **music.Main**’dir. NetBeans’in **Run** eylemi programı **data/sample.txt** ile başlatır. Terminalde proje kökünden **ant jar** ile derleyebilir, **java -jar dist/MiniMusic.jar data/sample.txt** ile çalıştırabilirsin.
+Requires JDK 17 or newer.
 
-## Komutlar
+1. Download or clone the repository and extract the ZIP if needed.
+2. In NetBeans, select **File → Open Project**.
+3. Select the **mini-music-streaming-service** folder containing **build.xml** and **nbproject**.
+4. Right-click the project and select **Run**, or press **F6** with the project selected. Enter commands in the Output panel.
 
-| Komut | İşlem |
-| --- | --- |
-| add_song ID TITLE ARTIST ALBUM SECONDS GENRE [PLAY_COUNT] | Yeni şarkı ekler. |
-| update_song ID TITLE ARTIST ALBUM SECONDS GENRE [PLAY_COUNT] | Şarkı bilgilerini günceller. |
-| get_song ID / remove_song ID | Şarkıyı bulur veya katalogdan, listelerden ve geçmişten siler. |
-| create_playlist NAME / show_playlist NAME | Liste oluşturur veya gösterir. |
-| add_to_playlist NAME ID [POSITION] | Sona veya belirtilen konuma ekler. |
-| remove_from_playlist NAME POSITION | Belirtilen girdiyi siler. |
-| move_in_playlist NAME FROM TO | Girdiyi son konumuna taşır. |
-| merge_playlists DESTINATION SOURCE | Kaynak girdilerini sırayla hedefe ekler. |
-| deduplicate_playlist NAME | Her şarkının ilk girdisini tutar. |
-| play song ID / play playlist NAME | Tek şarkıyı veya listeyi başlatır. |
-| pause / next / prev | Duraklatır, devam eder veya komşu girdiye gider. |
-| repeat on / repeat off | Sıra sonunda başa dönmeyi açar veya kapatır. |
-| shuffle on / shuffle off | Karışık sıra ile normal sıra arasında geçiş yapar. |
-| recent [ID] | Son dinlenenleri gösterir veya bir ID’yi kontrol eder. |
-| listening_time artist NAME / listening_time genre NAME | Tam adla süre toplamını gösterir. |
-| search title TEXT / search artist TEXT / search genre TEXT | Alanın tümüyle eşleşen şarkıları gösterir. |
-| autocomplete PREFIX | Başlığı önekle başlayan şarkıları sıralı gösterir. |
-| top_songs [GENRE] | Genel listede veya seçilen türde ilk 10 şarkıyı gösterir. |
-| save FILE / load FILE | Durumu dosyaya kaydeder veya geri yükler. |
-| help / exit | Komut listesini gösterir veya programı kapatır. |
-
-Boşluk içeren adları çift tırnağa al. Liste konumları 1’den başlar. Arama, otomatik tamamlama ve tür sıralaması büyük-küçük harf duyarsızdır. Eşit oynatma sayısında küçük ID önce gelir. Son dinlenenlerin kapasitesi 20’dir. Terminalden **--recent-capacity N** ile değiştirilebilir. Program her oynatma olayında şarkının tam süresini ekleyen bir simülasyon kullanır.
-
-### Deneme oturumu
+The main class is `music.Main`. NetBeans loads `data/sample.txt` automatically. With Ant installed, the program can also be built and run from a terminal:
 
 ~~~text
-create_playlist "Deneme Listesi"
-add_to_playlist "Deneme Listesi" 101
-add_to_playlist "Deneme Listesi" 103
-play playlist "Deneme Listesi"
+ant jar
+java -jar dist/MiniMusic.jar data/sample.txt
+~~~
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| add_song ID TITLE ARTIST ALBUM SECONDS GENRE [PLAY_COUNT] | Add a song. |
+| update_song ID TITLE ARTIST ALBUM SECONDS GENRE [PLAY_COUNT] | Update a song's metadata. |
+| get_song ID / remove_song ID | Find a song or remove it from the catalogue, playlists and recent history. |
+| create_playlist NAME / show_playlist NAME | Create a playlist or display its contents. |
+| add_to_playlist NAME ID [POSITION] | Append or insert an occurrence. |
+| remove_from_playlist NAME POSITION | Remove an entry at a specified position. |
+| move_in_playlist NAME FROM TO | Move an entry to its final position. |
+| merge_playlists DESTINATION SOURCE | Append the source entries to the destination. |
+| deduplicate_playlist NAME | Keep the first occurrence of each song. |
+| play song ID / play playlist NAME | Start a song or playlist. |
+| pause / next / prev | Toggle pause or move to the neighboring entry. |
+| repeat on / repeat off | Enable or disable queue wrapping. |
+| shuffle on / shuffle off | Switch between shuffled and original order. |
+| recent [ID] | Show recently played songs or check a song ID. |
+| listening_time artist NAME / listening_time genre NAME | Show total listening seconds for an exact name. |
+| search title TEXT / search artist TEXT / search genre TEXT | Find songs matching an exact field, ignoring case. |
+| autocomplete PREFIX | Show titles starting with the prefix in alphabetical order. |
+| top_songs [GENRE] | Show up to ten songs overall or within a genre. |
+| save FILE / load FILE | Save or reload the session. |
+| help / exit | Display commands or exit. |
+
+Quote names with spaces. Playlist positions start at 1. Search, autocomplete and genre chart matching ignore case. Ranking ties favor the lower song ID. The recent-history capacity defaults to 20 and can be set with the startup option `--recent-capacity N`. A simulated play credits the song's full duration.
+
+## Sample session
+
+The example catalogue contains 14 tracks selected from the Billboard Global 200 chart dated December 19, 2026. Track metadata and the sample's simulated play counts are described in [Sample data sources](docs/sample-data-sources.md).
+
+~~~text
+create_playlist Demo
+add_to_playlist Demo 101
+add_to_playlist Demo 103
+play playlist Demo
 next
 recent
-search artist "Deniz Kaya"
-autocomplete "Rü"
+search artist Ashe
+autocomplete Stop
 top_songs
-listening_time genre Ambient
+listening_time genre Holiday
 save data/local-session.txt
 load data/local-session.txt
-show_playlist "Deneme Listesi"
+show_playlist Demo
 recent
 exit
 ~~~
 
-101 ve 103 birer kez oynatılır. Son dinlenenler 103 ve 101 sırasındadır. Ambient türüne 214 saniye yazılır.
+Songs 101 and 103 each play once. Recent history lists 103 first, followed by 101. Holiday listening time increases by 262 seconds. The search for Ashe finds song 103.
 
-## Dersteki konular kodda nerede?
+## Source code overview
 
-| Konu | Kodda izleyeceğin yer |
+| Class | Responsibility |
 | --- | --- |
-| Ders 1 ve 4, büyüme maliyeti ve diziler | **HashTable.grow** doluluk artınca daha büyük bir kova dizisi oluşturur. |
-| Ders 2 ve 5, koleksiyon davranışı ve bağlı düğümler | **Playlist.insertBefore** ve **Playlist.unlink** komşu bağlantılarını günceller. Ödevin gereği olarak bağlantılar ve kovalar Java koleksiyonları olmadan yazılmıştır. |
-| Ders 6, kuyruk ve liste uçları | **Player.step** komşu girdiyi izler. **RecentHistory** yeni dinlemeyi başa alır ve en eskiyi sondan çıkarır. |
-| Ders 3, 7 ve 8, sıralama, inorder dolaşma ve AVL dönüşleri | **AvlSongTree.collect** anahtar sırasıyla dolaşır. **balance**, **rotateLeft** ve **rotateRight** ağacın yüksekliğini dengeler. |
+| Main | Reads commands and connects the application components. |
+| Song | Stores song metadata and its play count. |
+| SongText | Parses commands and formats music records. |
+| SongLibrary | Manages songs by ID and synchronizes the indexes. |
+| HashTable | Implements separate chaining and resizing. |
+| Playlist | Implements a doubly linked list of song occurrences. |
+| Playlists | Manages named playlists, deduplication and removal across lists. |
+| Player | Maintains the current entry, repeat, pause and shuffle. |
+| RecentHistory | Stores distinct recent songs in a hash table and doubly linked list. |
+| ListeningActivity | Records play events, counts and listening totals. |
+| SongIndexes | Maintains search and chart indexes. |
+| AvlSongTree | Implements balanced search trees and pruned inorder traversal. |
+| CatalogFile | Reads and writes the versioned session file. |
 
-Katalog ID araması ortalama O(1), çok sayıda çakışmada O(n) sürer. Liste ortasındaki konumu bulmak O(n), bulunan düğümün bağlantılarını değiştirmek O(1) sürer. Karışık sırayı hazırlamak O(n) zaman ve alan kullanır. Oynatma imlecinin ilerlemesi kuyruk uzunluğundan bağımsızdır. Oynatma olayı ayrıca iki güncel sıralama ağacını O(log n) sürede günceller.
+## Connection to the course
 
-AVL’de ekleme veya silme O(log n) sürer. Karşılaştırma başına sabit maliyet varsayımıyla, arama ve önek çıktısı O(log n + eşleşme sayısı) sürer. İlk 10 için dolaşma onuncu sonuçta durur.
+| Topic | Example in the source |
+| --- | --- |
+| Lectures 1 and 4: algorithm analysis and array growth | `HashTable.grow` allocates a larger bucket array. |
+| Lectures 2 and 5: collections and linked nodes | `Playlist.insertBefore` and `Playlist.unlink` update neighboring links. |
+| Lecture 6: queues and list ends | `Player.step` follows neighbors; `RecentHistory` evicts the oldest entry. |
+| Lectures 3, 7 and 8: sorting, BST traversal and AVL rotations | `AvlSongTree.collect`, `balance`, `rotateLeft`, and `rotateRight` maintain and traverse sorted indexes. |
 
-## Dosya biçimi
+ID lookup takes expected O(1) time and O(n) in the worst case. Locating a middle playlist position takes O(n), while relinking known nodes takes O(1). Shuffle preparation takes O(n) time and space. Playback cursor movement is O(1) with additional O(log n) ranking updates per play.
 
-Eski **MUSIC_STREAM_V1** şarkı dosyaları yüklenebilir. **MUSIC_STREAM_V2** şarkıları, listeleri ve liste sırasını, son dinlenenleri ve süre toplamlarını saklar. Yükleme başarılı olduğunda oynatıcı durur ve tekrar ile karışık mod varsayılan ayarlarına döner. Hatalı dosya açık oturumu korur.
+AVL insertions and deletions take O(log n). Assuming bounded-length keys, search and autocomplete take O(log n + k), where k is the number of matches. Chart traversal stops after ten results.
 
-## Teslim belgeleri
+## File format
 
-- [User Manual](docs/user-manual.md) — komutlar, çalışma örneği ve dosya formatı.
-- [Design Report](docs/design-report.md) — veri yapılarının seçimi, alternatifleri ve karmaşıklık analizi.
-- [Performance Measurements](docs/performance.md) — 1.000, 10.000 ve 100.000 kayıtla ölçülen sonuçlar.
+The application can read song-only `MUSIC_STREAM_V1` files. `MUSIC_STREAM_V2` files store songs, playlists in order, recent history and listening totals. A successful load starts with stopped playback and default repeat and shuffle settings. A failed load preserves the current session.
 
-Performans testlerini proje klasöründe **ant benchmark** yazarak tekrarlayabilirsin.
+## Documentation and testing
+
+- [User Manual](docs/user-manual.md) — commands, example session and persistence format.
+- [Design Report](docs/design-report.md) — data structure choices, alternatives and complexity analysis.
+- [Performance Measurements](docs/performance.md) — timings for 1,000, 10,000 and 100,000 records.
+
+Run `ant benchmark` from the project folder to repeat the measurements. The sample integration commands are in `data/test-commands.txt`.
