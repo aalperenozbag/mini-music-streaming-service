@@ -74,3 +74,11 @@ AVL’de ekleme veya silme O(log n) sürer. Karşılaştırma başına sabit mal
 ## Dosya biçimi
 
 Eski **MUSIC_STREAM_V1** şarkı dosyaları yüklenebilir. **MUSIC_STREAM_V2** şarkıları, listeleri ve liste sırasını, son dinlenenleri ve süre toplamlarını saklar. Yükleme başarılı olduğunda oynatıcı durur ve tekrar ile karışık mod varsayılan ayarlarına döner. Hatalı dosya açık oturumu korur.
+
+## Teslim belgeleri
+
+- [User Manual](docs/user-manual.md) — komutlar, çalışma örneği ve dosya formatı.
+- [Design Report](docs/design-report.md) — veri yapılarının seçimi, alternatifleri ve karmaşıklık analizi.
+- [Performance Measurements](docs/performance.md) — 1.000, 10.000 ve 100.000 kayıtla ölçülen sonuçlar.
+
+Performans testlerini proje klasöründe **ant benchmark** yazarak tekrarlayabilirsin.

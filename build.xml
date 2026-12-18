@@ -17,6 +17,13 @@
             <arg value="data/sample.txt"/>
         </java>
     </target>
+    <target name="benchmark" depends="compile">
+        <mkdir dir="build/benchmarks"/>
+        <javac srcdir="benchmarks" destdir="build/benchmarks" release="17"
+               encoding="UTF-8" includeantruntime="false" classpath="build/classes"/>
+        <java classname="music.Benchmark" classpath="build/classes;build/benchmarks"
+              fork="true" failonerror="true"/>
+    </target>
     <target name="clean">
         <delete dir="build"/>
         <delete dir="dist"/>
