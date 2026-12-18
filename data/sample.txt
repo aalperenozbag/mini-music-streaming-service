@@ -1,5 +1,17 @@
 MUSIC_STREAM_V1
-# Fictional songs for the Week 1 CLI walkthrough.
-song 101 "Northern Lights" "Ada Rivers" "Night Lines" 214 "Ambient" 7
-song 102 "Blue Station" "The Lanterns" "City Tracks" 187 "Indie Rock" 2
-song 103 "Rüzgâr" "Deniz Kaya" "Kıyı" 203 "Akustik" 0
+# Selected Billboard Global 200 tracks, chart dated 2026-12-19.
+# IDs and play counts are local demo values; see docs/sample-data-sources.md.
+song 101 "Last Christmas" "Wham!" "Last Christmas - Single" 262 "Holiday" 7
+song 102 "All I Want for Christmas Is You" "Mariah Carey" "Merry Christmas" 241 "Holiday" 6
+song 103 "Stop The Wedding!" "Ashe" "The Girl Of Your Dreams" 198 "Pop" 0
+song 104 "Rockin' Around the Christmas Tree" "Brenda Lee" "Rockin' Around the Christmas Tree" 126 "Holiday" 5
+song 105 "Jingle Bell Rock" "Bobby Helms" "Jingle Bell Rock / Captain Santa Claus (And His Reindeer Space Patrol) - Single" 130 "Holiday" 4
+song 106 "Santa Tell Me" "Ariana Grande" "Santa Tell Me - Single" 204 "Holiday" 4
+song 107 "Underneath the Tree" "Kelly Clarkson" "Wrapped In Red" 229 "Holiday" 3
+song 108 "Let It Snow! Let It Snow! Let It Snow!" "Dean Martin" "The Dean Martin Christmas Album" 117 "Holiday" 3
+song 109 "Snowman" "Sia" "Everyday Is Christmas (Snowman Deluxe Edition)" 165 "Holiday" 2
+song 110 "It's the Most Wonderful Time of the Year" "Andy Williams" "The Andy Williams Christmas Album" 152 "Holiday" 2
+song 111 "Feliz Navidad" "José Feliciano" "Feliz Navidad" 181 "Holiday" 1
+song 112 "BbY WOW" "KAROL G, Judeline & rusowsky" "NO ME ARREPIENTO DE SENTIR TANTO" 225 "Latin" 1
+song 113 "Mistletoe" "Justin Bieber" "Under The Mistletoe (Deluxe Edition)" 182 "Holiday" 1
+song 114 "Sleigh Ride" "The Ronettes" "A Christmas Gift For You From Phil Spector" 186 "Holiday" 0
