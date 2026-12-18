@@ -1,0 +1,20 @@
+create_playlist Demo
+add_to_playlist Demo 101
+add_to_playlist Demo 103
+play playlist Demo
+next
+recent
+search artist "Deniz Kaya"
+autocomplete "Rü"
+top_songs
+listening_time genre Ambient
+save data/local-test-session.txt
+load data/local-test-session.txt
+show_playlist Demo
+recent
+add_to_playlist Demo 999
+remove_from_playlist Demo 9
+add_song 101 Duplicate Artist Album 120 Rock
+load data/invalid-test.txt
+show_playlist Demo
+exit

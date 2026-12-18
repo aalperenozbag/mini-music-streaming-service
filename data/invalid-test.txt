@@ -1,0 +1,3 @@
+MUSIC_STREAM_V2
+playlist Broken
+entry Broken 999
