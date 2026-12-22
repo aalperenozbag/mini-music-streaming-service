@@ -41,6 +41,7 @@ Enter commands one per line. Put double quotes around names, search terms or pat
 | search title TEXT / search artist TEXT / search genre TEXT | Search for exact field matches, ignoring case. |
 | autocomplete PREFIX | List titles starting with the prefix in alphabetical order, ignoring case. |
 | top_songs [GENRE] | Show at most ten songs overall or in the requested genre. Ties favor the lower ID. |
+| recommend | Suggest up to ten songs the current user has not played. |
 | save FILE / load FILE | Save or reload session data. |
 | help / exit | Display commands or close the program. |
 
@@ -68,21 +69,39 @@ This redirection syntax works in Command Prompt and common Unix shells. In Power
 
 ## File format
 
-Files are UTF-8 text. The first line is MUSIC_STREAM_V1 for song-only files or MUSIC_STREAM_V2 for session files. V2 records are written in this order:
+Files are UTF-8 text. The application reads MUSIC_STREAM_V1 song files and MUSIC_STREAM_V2 session files. It saves MUSIC_STREAM_V3 sessions, whose records appear in this order:
 
 ~~~text
-MUSIC_STREAM_V2
+MUSIC_STREAM_V3
 song 101 "Kayıp Kalp" "BLOK3" "KAYIP PERSONA" 153 "Hip-Hop/Rap" 99
 playlist "Demo"
 entry "Demo" 101
 recent 101
+heard 101 1
 total artist "BLOK3" 153
 total genre "Hip-Hop/Rap" 153
 ~~~
 
-The song fields are ID, title, artist, album, duration in seconds, genre and play count. Each entry references a previously defined playlist and song. Recent records are written from oldest to newest. After reloading, the player starts stopped and the configured recent-history limit is applied.
+The song fields are ID, title, artist, album, duration in seconds, genre and play count. Each entry references a previously defined playlist and song. Recent records are written from oldest to newest. The heard record stores a song ID and its personal play count. After reloading, the player starts stopped and the configured recent-history limit is applied. When loading an older V2 file, retained recent songs are treated as personally heard once because earlier personal counts are unavailable.
 
 Save writes a replacement file. Use a path in an existing writable directory. If loading a malformed or missing file fails during the session, the existing state stays available.
+
+## Recommendations
+
+Start with data/sample.txt and run the commands in [data/recommendation-test-commands.txt](../data/recommendation-test-commands.txt). The recommendation command initially asks you to play a song. After playing song 101, song 102 is the strongest direct recommendation with score 6. Songs 114 and 115 have an indirect score of 1. Playing song 102 makes it ineligible for future suggestions, including after leaving recent history or reloading the saved session.
+
+The favorite songs are the three songs played most frequently by the current user. The file's overall chart play counts are independent of these personal counts. Direct suggestions precede indirect suggestions. Within each type, larger scores come first and equal scores use ascending IDs.
+
+The sample file includes fictional external groups. For custom data, add records after the relevant songs in a V3 file, for example:
+
+~~~text
+other_playlist "listener-1" "Rap Mix" 101
+other_playlist "listener-1" "Rap Mix" 102
+other_history "listener-2" "Evening" 102
+other_history "listener-2" "Evening" 114
+~~~
+
+Each line specifies a kind, a user name, a playlist or history-session name, and a catalogue song ID. Each distinct song contributes once per group. A group supports up to 30 distinct songs. Long histories can be divided into multiple sessions. Missing song IDs and oversized groups produce a readable load error. These records are saved with the session.
 
 ## Run the performance measurements
 

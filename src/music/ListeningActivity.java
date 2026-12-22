@@ -15,6 +15,7 @@ final class ListeningActivity {
     }
 
     private final RecentHistory recent;
+    private final PersonalHistory personal = new PersonalHistory();
     private final SongLibrary library;
     private final HashTable<String, Total> artists = new HashTable<>();
     private final HashTable<String, Total> genres = new HashTable<>();
@@ -28,6 +29,10 @@ final class ListeningActivity {
         return recent;
     }
 
+    PersonalHistory personal() {
+        return personal;
+    }
+
     long seconds(boolean byArtist, String name) {
         Total total = (byArtist ? artists : genres).get(name);
         return total == null ? 0 : total.seconds;
@@ -36,6 +41,7 @@ final class ListeningActivity {
     void record(Song song) {
         library.recordPlay(song);
         recent.record(song);
+        personal.record(song.id());
         addSeconds(artists, song.artist(), song.durationSeconds());
         addSeconds(genres, song.genre(), song.durationSeconds());
     }
@@ -50,6 +56,7 @@ final class ListeningActivity {
 
     void write(BufferedWriter writer) throws IOException {
         recent.write(writer);
+        personal.write(writer);
         writeTotals(writer, "artist", artists);
         writeTotals(writer, "genre", genres);
     }

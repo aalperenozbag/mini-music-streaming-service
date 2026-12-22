@@ -1,0 +1,11 @@
+recommend
+play song 101
+recommend
+play song 102
+recommend
+save data/local-recommendation-session.txt
+load data/local-recommendation-session.txt
+recommend
+remove_song 104
+recommend
+exit
