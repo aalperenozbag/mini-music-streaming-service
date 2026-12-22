@@ -4,11 +4,12 @@ add_to_playlist Demo 103
 play playlist Demo
 next
 recent
-search artist Ashe
-autocomplete Stop
+search artist "Mabel Matiz"
+autocomplete Um
+autocomplete "Çok"
 top_songs
-listening_time genre Holiday
-top_songs Holiday
+listening_time genre Hip-Hop/Rap
+top_songs Hip-Hop/Rap
 save data/local-test-session.txt
 load data/local-test-session.txt
 show_playlist Demo

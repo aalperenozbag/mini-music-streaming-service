@@ -47,7 +47,7 @@ Quote names with spaces. Playlist positions start at 1. Search, autocomplete and
 
 ## Sample session
 
-The example catalogue contains 14 tracks selected from the Billboard Global 200 chart dated December 19, 2026. Track metadata and the sample's simulated play counts are described in [Sample data sources](docs/sample-data-sources.md).
+The example catalogue contains 20 Turkish-language tracks selected from Apple Music's Top 100: Türkiye in December 2026. Track metadata and simulated play counts are described in [Sample data sources](docs/sample-data-sources.md).
 
 ~~~text
 create_playlist Demo
@@ -56,10 +56,10 @@ add_to_playlist Demo 103
 play playlist Demo
 next
 recent
-search artist Ashe
-autocomplete Stop
+search artist "Mabel Matiz"
+autocomplete Um
 top_songs
-listening_time genre Holiday
+listening_time genre Hip-Hop/Rap
 save data/local-session.txt
 load data/local-session.txt
 show_playlist Demo
@@ -67,7 +67,7 @@ recent
 exit
 ~~~
 
-Songs 101 and 103 each play once. Recent history lists 103 first, followed by 101. Holiday listening time increases by 262 seconds. The search for Ashe finds song 103.
+Songs 101 and 103 each play once. Recent history lists 103 first, followed by 101. Hip-Hop/Rap listening time increases by 153 seconds. The search for Mabel Matiz finds songs 103 and 119.
 
 ## Source code overview
 
