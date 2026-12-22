@@ -1,23 +1,103 @@
 MUSIC_STREAM_V1
-# Selected Turkish-language tracks from Apple Music Top 100: Türkiye (December 2026).
-# IDs and play counts are local demo values; see docs/sample-data-sources.md.
-song 101 "Kayıp Kalp" "BLOK3" "KAYIP PERSONA" 153 "Hip-Hop/Rap" 7
-song 102 "Sebebi Yar" "BLOK3" "KAYIP PERSONA" 186 "Hip-Hop/Rap" 6
-song 103 "Umrumdışı" "Mabel Matiz" "Umrumdışı - Single" 218 "Pop" 0
-song 104 "Kırgınım" "BLOK3" "KAYIP PERSONA" 160 "Hip-Hop/Rap" 5
-song 105 "Çok Güzel Gülüyorsun" "BLOK3, Poizi" "KAYIP PERSONA" 240 "Hip-Hop/Rap" 4
-song 106 "KUSURA BAKMA" "BLOK3" "KUSURA BAKMA - Single" 157 "Hip-Hop/Rap" 4
-song 107 "TRALALA" "manifest" "TRALALA - Single" 195 "Pop" 3
-song 108 "Hileli" "manifest, Ajda Pekkan" "Hileli - Single" 202 "Pop" 3
-song 109 "Toz Pembe" "manifest" "Toz Pembe - Single" 160 "Pop" 2
-song 110 "Değiştiremezsin Yazılmışsa" "BLOK3" "KAYIP PERSONA" 155 "Hip-Hop/Rap" 2
-song 111 "git" "BLOK3" "Virtüöz - EP" 158 "Hip-Hop/Rap" 1
-song 112 "napıyosun mesela ?" "BLOK3" "Virtüöz - EP" 185 "Hip-Hop/Rap" 1
-song 113 "Daha İyi" "manifest" "Daha İyi - Single" 198 "Pop" 1
-song 114 "Maraton" "Ati242" "Maraton - Single" 213 "Hip-Hop/Rap" 0
-song 115 "YIN YANG" "Motive" "YIN YANG - Single" 180 "Hip-Hop/Rap" 2
-song 116 "Keşke" "Ati242, BLOK3" "Keşke - Single" 207 "Hip-Hop/Rap" 3
-song 117 "İhanetten Geri Kalan" "Sezen Aksu" "Biraz Pop Biraz Sezen" 216 "Pop" 4
-song 118 "Ara Beni Lütfen" "Kenan Doğulu" "Festival" 279 "Pop" 2
-song 119 "Ha Leylim" "Mabel Matiz" "Ha Leylim - Single" 216 "Pop" 2
-song 120 "Acı Bal (Dedub Sessions II)" "Dedublüman, Sıla" "Acı Bal (Dedub Sessions II) - Single" 199 "Alternative" 1
+# Apple Music Top 100: Türkiye, 2026-12-22 07:47:43 UTC, in source ranking order.
+# Local IDs and 100-to-1 starting play counts are simulated; see docs/sample-data-sources.md.
+song 102 "Sebebi Yar" "BLOK3" "KAYIP PERSONA" 186 "Hip-Hop/Rap" 100
+song 103 "Umrumdışı" "Mabel Matiz" "Umrumdışı - Single" 218 "Pop" 99
+song 101 "Kayıp Kalp" "BLOK3" "KAYIP PERSONA" 153 "Hip-Hop/Rap" 98
+song 121 "illüzyon" "CRUSH & EDIS" "illüzyon - Single" 203 "Pop" 97
+song 104 "Kırgınım" "BLOK3" "KAYIP PERSONA" 160 "Hip-Hop/Rap" 96
+song 122 "AYRILIYORUZ" "Zeki Arkun" "YARAMAZ" 233 "Pop" 95
+song 123 "Medcezir" "BEGE & Aleina" "Medcezir - Single" 171 "Pop" 94
+song 105 "Çok Güzel Gülüyorsun" "BLOK3 & Poizi" "KAYIP PERSONA" 240 "Hip-Hop/Rap" 93
+song 106 "KUSURA BAKMA" "BLOK3" "KUSURA BAKMA - Single" 157 "Hip-Hop/Rap" 92
+song 107 "TRALALA" "manifest" "TRALALA - Single" 195 "Pop" 91
+song 108 "Hileli" "manifest & Ajda Pekkan" "Hileli - Single" 202 "Pop" 90
+song 109 "Toz Pembe" "manifest" "Toz Pembe - Single" 160 "Pop" 89
+song 124 "Kralın Kızı" "Ahiyan" "Kralın Kızı - Single" 196 "Hip-Hop/Rap" 88
+song 110 "Değiştiremezsin Yazılmışsa" "BLOK3" "KAYIP PERSONA" 155 "Hip-Hop/Rap" 87
+song 111 "git" "BLOK3" "Virtüöz - EP" 158 "Hip-Hop/Rap" 86
+song 125 "Kimin Umrunda?" "Motive" "Kimin Umrunda? - Single" 188 "Hip-Hop/Rap" 85
+song 126 "Karaca" "Ahiyan" "Old Tape" 197 "Turkish" 84
+song 127 "2036" "AURA" "ELEMENTAL" 131 "Pop" 83
+song 112 "napıyosun mesela ?" "BLOK3" "Virtüöz - EP" 185 "Hip-Hop/Rap" 82
+song 128 "Flower In A Hurricane" "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala" "Grand Theft Auto VI: The Album" 221 "Alternative" 81
+song 114 "Maraton" "Ati242" "Maraton - Single" 213 "Hip-Hop/Rap" 80
+song 117 "Ihanetten Geri Kalan" "Sezen Aksu" "Biraz Pop Biraz Sezen" 216 "Pop" 79
+song 113 "Daha İyi" "manifest" "Daha İyi - Single" 198 "Pop" 78
+song 129 "Onsuz Olmuyor" "Kayahan" "Ne Oldu Can" 243 "Pop" 77
+song 130 "SEVMEYİ DENEMEDİN" "BLOK3" "OBSESIF" 172 "Hip-Hop/Rap" 76
+song 131 "Yüreğime mi Sorsam?" "Aykut Aksöz" "Yüreğime mi Sorsam? - Single" 164 "Arabesque" 75
+song 115 "YIN YANG" "Motive" "YIN YANG - Single" 180 "Hip-Hop/Rap" 74
+song 116 "Keşke" "Ati242 & BLOK3" "Keşke - Single" 207 "Hip-Hop/Rap" 73
+song 132 "Gözlerin Yabancı" "Semicenk" "Gözlerin Yabancı - Single" 172 "Pop" 72
+song 118 "Ara Beni Lütfen" "Kenan Doğulu" "Festival" 279 "Pop" 71
+song 133 "Bu Aşk" "Samet Kardeşler & Sıla Şahin" "Bu Aşk - Single" 169 "Pop" 70
+song 134 "Gonca Mualla" "Başar Keklik" "Gonca Mualla" 228 "Pop" 69
+song 135 "Love Options" "BESTie" "Mini Album Repackage" 192 "K-Pop" 68
+song 136 "BACK IN BUSINESS" "UZI" "9" 187 "Hip-Hop/Rap" 67
+song 119 "Ha Leylim" "Mabel Matiz" "Ha Leylim - Single" 216 "Folk" 66
+song 137 "Geçmiş Geçmişte" "Emir Can İğrek" "FİYAKALI" 177 "Pop" 65
+song 138 "Gamsız Hayat" "Candan Erçetin" "Neden" 231 "Pop" 64
+song 139 "Eller Üzer" "Serkan Nişancı" "Eller Üzer - Single" 198 "Arabesque" 63
+song 140 "Tükenecegiz" "Sezen Aksu" "Sen Aglama" 259 "Pop" 62
+song 141 "Biliyorsun" "Sezen Aksu" "Aglamak Güzeldir" 316 "Pop" 61
+song 142 "Ara Beni" "Hadise" "H." 144 "Pop" 60
+song 143 "pVg" "Motive" "pVg - Single" 243 "Hip-Hop/Rap" 59
+song 144 "Kalpsiz" "Semicenk" "Kalpsiz - Single" 180 "Pop" 58
+song 145 "Benim Olsana" "CRUSH" "Benim Olsana - Single" 176 "Pop" 57
+song 146 "25" "Ati242" "25 - Single" 210 "Hip-Hop/Rap" 56
+song 147 "Loser" "Tame Impala" "Deadbeat" 223 "Alternative" 55
+song 148 "Döndüm" "Bora Duran" "Döndüm - Single" 205 "Pop/Rock" 54
+song 120 "Acı Bal (Dedub Sessions II)" "Dedublüman & Sıla" "Acı Bal (Dedub Sessions II) - Single" 199 "Pop" 53
+song 149 "Bana Ne Bu Sevdalardan" "Ezhel" "Bana Ne Bu Sevdalardan - Single" 137 "Reggae" 52
+song 150 "VEDA BUSESİ" "Zeki Arkun" "VEDA BUSESİ - Single" 201 "Pop" 51
+song 151 "KTS" "manifest" "manifestival" 146 "Pop" 50
+song 152 "KIYAMAM" "Sibel Can & Eypio" "KIYAMAM - Single" 146 "Pop" 49
+song 153 "KİMSELER DUYMASIN" "Poizi" "BARIŞ - EP" 168 "Hip-Hop/Rap" 48
+song 154 "Kardan Adam" "Gülşen" "Beni Durdursan Mı ?" 244 "Pop" 47
+song 155 "Aşka" "Berksan" "Aşka" 215 "Pop" 46
+song 156 "PAPARAZZI" "UZI" "PAPARAZZI - Single" 164 "Turkish" 45
+song 157 "Sönen Sigaralar" "Ati242" "Manifesto" 211 "Hip-Hop/Rap" 44
+song 158 "UYUYAMADIN DİMİ?" "Poizi" "PARDON MUTLULUKLAR - EP" 158 "Pop" 43
+song 159 "CRUSH!" "CRUSH" "CRUSH! - Single" 148 "Pop" 42
+song 160 "Unuttun mu Beni?" "Sezen Aksu" "Öptüm" 250 "Pop" 41
+song 161 "Cennet" "Ebru Gündeş" "Âşık" 213 "Pop" 40
+song 162 "Değişmene Rağmen" "Ati242" "Değişmene Rağmen - Single" 185 "Hip-Hop/Rap" 39
+song 163 "Dudu" "Tarkan" "Dudu" 277 "Pop" 38
+song 164 "Gel" "Mabel Matiz" "Gök Nerede" 287 "Pop" 37
+song 165 "Kış Güneşi" "Tarkan" "Aacayipsin" 235 "Pop" 36
+song 166 "ARASAN DA" "UZI" "ARASAN DA - Single" 191 "Hip-Hop/Rap" 35
+song 167 "Ömrüm" "Eypio" "Ömrüm - Single" 174 "Hip-Hop/Rap" 34
+song 168 "Yaşanacaksa" "manifest" "manifestival" 166 "Pop" 33
+song 169 "Nicole Kidman" "ADÉLA" "PRIMA" 181 "Pop" 32
+song 170 "Не виновен" "Icegergert & A-THIS 52" "AMEN" 164 "Hip-Hop/Rap" 31
+song 171 "Kömür" "Mabel Matiz" "Kömür - Single" 304 "Pop" 30
+song 172 "aklına ben gelicem" "BLOK3" "aklına ben gelicem - Single" 149 "Hip-Hop/Rap" 29
+song 173 "RÜYA" "manifest" "RÜYA - Single" 195 "Pop" 28
+song 174 "Şahidim" "Eypio" "Şahidim - Single" 182 "Hip-Hop/Rap" 27
+song 175 "KISKANÇ" "Zeki Arkun" "KISKANÇ - Single" 152 "Pop" 26
+song 176 "Kuzu Kuzu" "Tarkan" "Karma" 233 "Pop" 25
+song 177 "Snap" "manifest" "manifestival" 149 "Pop" 24
+song 178 "Seninle Çok İşim Var" "Ebru Gündeş" "Bize De Bu Yakışır" 239 "Pop" 23
+song 179 "Ben Ne Yangınlar Gördüm" "Ebru Yaşar" "Haddinden Fazla" 271 "Pop" 22
+song 180 "GELME İSTEMEM" "BLOK3" "GELME İSTEMEM - Single" 186 "Hip-Hop/Rap" 21
+song 181 "Bilmem Mi?" "Sefo" "Bilmem Mi? - Single" 186 "Hip-Hop/Rap" 20
+song 182 "PERDE" "Poizi" "BARIŞ - EP" 219 "Hip-Hop/Rap" 19
+song 183 "Geri Ver" "Wegh" "Geri Ver - Single" 169 "Hip-Hop/Rap" 18
+song 184 "Yeraltı" "Eypio" "Yeraltı - Single" 169 "Pop" 17
+song 185 "Canimsin Sen" "Sezen Aksu" "Biraz Pop Biraz Sezen" 238 "Pop" 16
+song 186 "en baba rüzgarda yanar ateş (GODBLESS)" "Yung Ouzo & Tanerman" "valiz" 147 "Hip-Hop/Rap" 15
+song 187 "MASAL" "Motive" "22" 171 "Hip-Hop/Rap" 14
+song 188 "Sana Vuruldum (Ulubatlı Hasan)" "Wegh" "Sana Vuruldum (Ulubatlı Hasan) - Single" 228 "Hip-Hop/Rap" 13
+song 189 "VOGUE (feat. Tame Impala & FKA twigs)" "Don Toliver" "NITROUS" 187 "Hip-Hop/Rap" 12
+song 190 "Önümüz Yaz" "Simge" "Önümüz Yaz - Single" 181 "Pop" 11
+song 191 "Sen Orda Yoksun" "Göksel" "Sen Orda Yoksun" 241 "Pop" 10
+song 192 "Yangınlara Doğdu Güneş" "Emre Fel" "Yangınlara Doğdu Güneş - Single" 243 "Pop" 9
+song 193 "Müphem" "Mabel Matiz" "Fatih" 315 "Pop" 8
+song 194 "Bu Bir Vedaymış" "Ebru Yaşar & Shawty" "Bu Bir Vedaymış - Single" 161 "Pop" 7
+song 195 "Yangın Yeri" "Elif Buse Doğan" "Yangın Yeri - Single" 151 "Pop" 6
+song 196 "pVg (Manifest Live Remix)" "manifest, Motive & Pango" "pVg (Manifest Live Remix) - Single" 245 "Hip-Hop/Rap" 5
+song 197 "Amatör" "manifest" "Amatör - Single" 163 "Pop" 4
+song 198 "A Canım" "Mabel Matiz" "Maya" 263 "Pop" 3
+song 199 "Yankı" "Simge" "Yankı - Single" 265 "Pop" 2
+song 200 "BİRTANEM" "EFO & Gökhan Doğanay" "BİRTANEM - Single" 173 "Pop" 1

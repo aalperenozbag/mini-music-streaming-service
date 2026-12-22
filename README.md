@@ -47,7 +47,7 @@ Quote names with spaces. Playlist positions start at 1. Search, autocomplete and
 
 ## Sample session
 
-The example catalogue contains 20 Turkish-language tracks selected from Apple Music's Top 100: Türkiye in December 2026. Track metadata and simulated play counts are described in [Sample data sources](docs/sample-data-sources.md).
+The example catalogue contains all 100 tracks from the Apple Music Top 100: Türkiye chart snapshot dated December 22, 2026. Track metadata and simulated starting play counts are described in [Sample data sources](docs/sample-data-sources.md).
 
 ~~~text
 create_playlist Demo
@@ -67,7 +67,7 @@ recent
 exit
 ~~~
 
-Songs 101 and 103 each play once. Recent history lists 103 first, followed by 101. Hip-Hop/Rap listening time increases by 153 seconds. The search for Mabel Matiz finds songs 103 and 119.
+Songs 101 and 103 each play once. Recent history lists 103 first, followed by 101. Hip-Hop/Rap listening time increases by 153 seconds. Searching for Mabel Matiz returns six tracks in the sample catalogue.
 
 ## Source code overview
 
