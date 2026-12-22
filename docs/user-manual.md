@@ -53,8 +53,8 @@ Playback is simulated. Each unpaused play, next or previous credits the song's f
 Load data/sample.txt, then type or paste the commands in [data/test-commands.txt](../data/test-commands.txt). In the example:
 
 - The Demo playlist is created with song IDs 101 and 103. Playback starts at 101 and advances to 103.
-- Recent history lists 103 before 101. Hip-Hop/Rap listening time is 153 seconds. The play counts of 101 and 103 increase to 8 and 1.
-- Searching for Mabel Matiz finds songs 103 and 119. The prefixes Um and Çok find songs 103 and 105 respectively. Both chart commands return ten results, led by song 101.
+- Recent history lists 103 before 101. Hip-Hop/Rap listening time is 153 seconds. The play counts of 101 and 103 increase to 99 and 100.
+- Searching for Mabel Matiz finds six songs. The prefixes Um and Çok find songs 103 and 105 respectively. Both chart commands return ten results, led by song 102.
 - The saved file contains both playlist entries and listening activity. Reload restores the same playlist and history.
 - The final invalid operations produce error messages. The playlist can still be printed afterward.
 
@@ -72,7 +72,7 @@ Files are UTF-8 text. The first line is MUSIC_STREAM_V1 for song-only files or M
 
 ~~~text
 MUSIC_STREAM_V2
-song 101 "Kayıp Kalp" "BLOK3" "KAYIP PERSONA" 153 "Hip-Hop/Rap" 8
+song 101 "Kayıp Kalp" "BLOK3" "KAYIP PERSONA" 153 "Hip-Hop/Rap" 99
 playlist "Demo"
 entry "Demo" 101
 recent 101
