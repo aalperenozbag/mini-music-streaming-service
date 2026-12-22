@@ -31,6 +31,7 @@ public final class Main {
             MOVE_ENTRY, MERGE, DEDUPLICATE, PLAY, "pause", "next", "prev", REPEAT,
             SHUFFLE, RECENT, LISTENING_TIME,
             "search title|artist|genre TEXT", "autocomplete PREFIX", "top_songs [GENRE]",
+            "recommend",
             "load FILE", "save FILE", "help", "exit");
 
     private final int recentCapacity;
@@ -38,6 +39,7 @@ public final class Main {
     private Playlists playlists = new Playlists();
     private ListeningActivity listening;
     private Player player;
+    private Recommendations recommendations = new Recommendations();
 
     private Main(int recentCapacity) {
         this.recentCapacity = recentCapacity;
@@ -134,6 +136,8 @@ public final class Main {
                 library.remove(id);
                 playlists.removeSong(id, player);
                 listening.recent().remove(id);
+                listening.personal().remove(id);
+                recommendations.removeSong(id);
                 OUTPUT.println("Removed song " + id + ".");
             }
             case "create_playlist" -> {
@@ -267,13 +271,17 @@ public final class Main {
                     OUTPUT.println("No songs to rank.");
                 }
             }
+            case "recommend" -> {
+                requireLength(fields, 1, 1, "recommend");
+                showRecommendations();
+            }
             case "load" -> {
                 requireLength(fields, 2, 2, "load FILE");
                 load(fields[1]);
             }
             case "save" -> {
                 requireLength(fields, 2, 2, "save FILE");
-                CatalogFile.save(Path.of(fields[1]), library, playlists, listening);
+                CatalogFile.save(Path.of(fields[1]), library, playlists, listening, recommendations);
                 OUTPUT.println("Saved " + library.size() + " song(s).");
             }
             case "help" -> {
@@ -294,6 +302,7 @@ public final class Main {
         library = saved.library();
         playlists = saved.playlists();
         listening = saved.listening();
+        recommendations = saved.recommendations();
         player = new Player(listening);
         OUTPUT.println("Loaded " + library.size() + " song(s).");
     }
@@ -322,6 +331,28 @@ public final class Main {
         }
         for (RecentHistory.Entry entry = first; entry != null; entry = entry.next()) {
             OUTPUT.println(playbackLabel(entry.song()));
+        }
+    }
+
+    private void showRecommendations() {
+        PersonalHistory personal = listening.personal();
+        if (personal.isEmpty()) {
+            OUTPUT.println("Play a song first to build your recommendations.");
+            return;
+        }
+        Recommendations.Candidate[] results = recommendations.recommend(personal);
+        if (results[0] == null) {
+            OUTPUT.println("No recommendations found.");
+            return;
+        }
+        int rank = 1;
+        for (Recommendations.Candidate candidate : results) {
+            if (candidate == null) {
+                break;
+            }
+            String relation = candidate.isDirect() ? "direct" : "indirect";
+            OUTPUT.println(rank++ + ". " + playbackLabel(library.get(candidate.id()))
+                    + " | " + relation + " | score " + candidate.score());
         }
     }
 

@@ -1,4 +1,4 @@
-MUSIC_STREAM_V1
+MUSIC_STREAM_V3
 # Apple Music Top 100: Türkiye, 2026-12-22 07:47:43 UTC, in source ranking order.
 # Local IDs and 100-to-1 starting play counts are simulated; see docs/sample-data-sources.md.
 song 102 "Sebebi Yar" "BLOK3" "KAYIP PERSONA" 186 "Hip-Hop/Rap" 100
@@ -101,3 +101,175 @@ song 197 "Amatör" "manifest" "Amatör - Single" 163 "Pop" 4
 song 198 "A Canım" "Mabel Matiz" "Maya" 263 "Pop" 3
 song 199 "Yankı" "Simge" "Yankı - Single" 265 "Pop" 2
 song 200 "BİRTANEM" "EFO & Gökhan Doğanay" "BİRTANEM - Single" 173 "Pop" 1
+
+# Synthetic playlists and listening sessions of fictional other users.
+other_playlist "listener-1" "Rap Mix" 101
+other_playlist "listener-1" "Rap Mix" 102
+other_playlist "listener-1" "Rap Mix" 104
+other_history "listener-1" "Evening" 101
+other_history "listener-1" "Evening" 102
+other_history "listener-1" "Evening" 105
+other_playlist "listener-2" "Drive" 101
+other_playlist "listener-2" "Drive" 102
+other_playlist "listener-2" "Drive" 106
+other_history "listener-2" "Late" 102
+other_history "listener-2" "Late" 114
+other_playlist "listener-3" "Mix" 104
+other_playlist "listener-3" "Mix" 115
+other_history "listener-3" "Pop" 103
+other_history "listener-3" "Pop" 119
+other_history "listener-3" "Pop" 107
+other_playlist "listener-4" "Pop" 103
+other_playlist "listener-4" "Pop" 108
+other_playlist "listener-4" "Pop" 119
+other_history "listener-4" "Morning" 119
+other_history "listener-4" "Morning" 109
+other_playlist "listener-5" "Discovery" 121
+other_playlist "listener-5" "Discovery" 123
+other_playlist "listener-5" "Discovery" 118
+other_history "listener-5" "Morning" 121
+other_history "listener-5" "Morning" 103
+other_playlist "demo-Pop" "Mix 1" 122
+other_playlist "demo-Pop" "Mix 1" 127
+other_playlist "demo-Pop" "Mix 1" 117
+other_playlist "demo-Pop" "Mix 1" 113
+other_playlist "demo-Pop" "Mix 1" 129
+other_playlist "demo-Pop" "Mix 2" 132
+other_playlist "demo-Pop" "Mix 2" 133
+other_playlist "demo-Pop" "Mix 2" 134
+other_playlist "demo-Pop" "Mix 2" 137
+other_playlist "demo-Pop" "Mix 2" 138
+other_history "demo-Pop" "Session 2" 113
+other_history "demo-Pop" "Session 2" 129
+other_history "demo-Pop" "Session 2" 132
+other_history "demo-Pop" "Session 2" 133
+other_playlist "demo-Pop" "Mix 3" 140
+other_playlist "demo-Pop" "Mix 3" 141
+other_playlist "demo-Pop" "Mix 3" 142
+other_playlist "demo-Pop" "Mix 3" 144
+other_playlist "demo-Pop" "Mix 3" 145
+other_history "demo-Pop" "Session 3" 137
+other_history "demo-Pop" "Session 3" 138
+other_history "demo-Pop" "Session 3" 140
+other_history "demo-Pop" "Session 3" 141
+other_playlist "demo-Pop" "Mix 4" 120
+other_playlist "demo-Pop" "Mix 4" 150
+other_playlist "demo-Pop" "Mix 4" 151
+other_playlist "demo-Pop" "Mix 4" 152
+other_playlist "demo-Pop" "Mix 4" 154
+other_history "demo-Pop" "Session 4" 144
+other_history "demo-Pop" "Session 4" 145
+other_history "demo-Pop" "Session 4" 120
+other_history "demo-Pop" "Session 4" 150
+other_playlist "demo-Pop" "Mix 5" 155
+other_playlist "demo-Pop" "Mix 5" 158
+other_playlist "demo-Pop" "Mix 5" 159
+other_playlist "demo-Pop" "Mix 5" 160
+other_playlist "demo-Pop" "Mix 5" 161
+other_history "demo-Pop" "Session 5" 152
+other_history "demo-Pop" "Session 5" 154
+other_history "demo-Pop" "Session 5" 155
+other_history "demo-Pop" "Session 5" 158
+other_playlist "demo-Pop" "Mix 6" 163
+other_playlist "demo-Pop" "Mix 6" 164
+other_playlist "demo-Pop" "Mix 6" 165
+other_playlist "demo-Pop" "Mix 6" 168
+other_playlist "demo-Pop" "Mix 6" 169
+other_history "demo-Pop" "Session 6" 160
+other_history "demo-Pop" "Session 6" 161
+other_history "demo-Pop" "Session 6" 163
+other_history "demo-Pop" "Session 6" 164
+other_playlist "demo-Pop" "Mix 7" 171
+other_playlist "demo-Pop" "Mix 7" 173
+other_playlist "demo-Pop" "Mix 7" 175
+other_playlist "demo-Pop" "Mix 7" 176
+other_playlist "demo-Pop" "Mix 7" 177
+other_history "demo-Pop" "Session 7" 168
+other_history "demo-Pop" "Session 7" 169
+other_history "demo-Pop" "Session 7" 171
+other_history "demo-Pop" "Session 7" 173
+other_playlist "demo-Pop" "Mix 8" 178
+other_playlist "demo-Pop" "Mix 8" 179
+other_playlist "demo-Pop" "Mix 8" 184
+other_playlist "demo-Pop" "Mix 8" 185
+other_playlist "demo-Pop" "Mix 8" 190
+other_history "demo-Pop" "Session 8" 176
+other_history "demo-Pop" "Session 8" 177
+other_history "demo-Pop" "Session 8" 178
+other_history "demo-Pop" "Session 8" 179
+other_playlist "demo-Pop" "Mix 9" 191
+other_playlist "demo-Pop" "Mix 9" 192
+other_playlist "demo-Pop" "Mix 9" 193
+other_playlist "demo-Pop" "Mix 9" 194
+other_playlist "demo-Pop" "Mix 9" 195
+other_history "demo-Pop" "Session 9" 185
+other_history "demo-Pop" "Session 9" 190
+other_history "demo-Pop" "Session 9" 191
+other_history "demo-Pop" "Session 9" 192
+other_playlist "demo-Pop" "Mix 10" 197
+other_playlist "demo-Pop" "Mix 10" 198
+other_playlist "demo-Pop" "Mix 10" 199
+other_playlist "demo-Pop" "Mix 10" 200
+other_history "demo-Pop" "Session 10" 194
+other_history "demo-Pop" "Session 10" 195
+other_history "demo-Pop" "Session 10" 197
+other_history "demo-Pop" "Session 10" 198
+other_playlist "demo-Hip-Hop/Rap" "Mix 1" 124
+other_playlist "demo-Hip-Hop/Rap" "Mix 1" 110
+other_playlist "demo-Hip-Hop/Rap" "Mix 1" 111
+other_playlist "demo-Hip-Hop/Rap" "Mix 1" 125
+other_playlist "demo-Hip-Hop/Rap" "Mix 1" 112
+other_playlist "demo-Hip-Hop/Rap" "Mix 2" 130
+other_playlist "demo-Hip-Hop/Rap" "Mix 2" 116
+other_playlist "demo-Hip-Hop/Rap" "Mix 2" 136
+other_playlist "demo-Hip-Hop/Rap" "Mix 2" 143
+other_playlist "demo-Hip-Hop/Rap" "Mix 2" 146
+other_history "demo-Hip-Hop/Rap" "Session 2" 125
+other_history "demo-Hip-Hop/Rap" "Session 2" 112
+other_history "demo-Hip-Hop/Rap" "Session 2" 130
+other_history "demo-Hip-Hop/Rap" "Session 2" 116
+other_playlist "demo-Hip-Hop/Rap" "Mix 3" 153
+other_playlist "demo-Hip-Hop/Rap" "Mix 3" 157
+other_playlist "demo-Hip-Hop/Rap" "Mix 3" 162
+other_playlist "demo-Hip-Hop/Rap" "Mix 3" 166
+other_playlist "demo-Hip-Hop/Rap" "Mix 3" 167
+other_history "demo-Hip-Hop/Rap" "Session 3" 143
+other_history "demo-Hip-Hop/Rap" "Session 3" 146
+other_history "demo-Hip-Hop/Rap" "Session 3" 153
+other_history "demo-Hip-Hop/Rap" "Session 3" 157
+other_playlist "demo-Hip-Hop/Rap" "Mix 4" 170
+other_playlist "demo-Hip-Hop/Rap" "Mix 4" 172
+other_playlist "demo-Hip-Hop/Rap" "Mix 4" 174
+other_playlist "demo-Hip-Hop/Rap" "Mix 4" 180
+other_playlist "demo-Hip-Hop/Rap" "Mix 4" 181
+other_history "demo-Hip-Hop/Rap" "Session 4" 166
+other_history "demo-Hip-Hop/Rap" "Session 4" 167
+other_history "demo-Hip-Hop/Rap" "Session 4" 170
+other_history "demo-Hip-Hop/Rap" "Session 4" 172
+other_playlist "demo-Hip-Hop/Rap" "Mix 5" 182
+other_playlist "demo-Hip-Hop/Rap" "Mix 5" 183
+other_playlist "demo-Hip-Hop/Rap" "Mix 5" 186
+other_playlist "demo-Hip-Hop/Rap" "Mix 5" 187
+other_playlist "demo-Hip-Hop/Rap" "Mix 5" 188
+other_history "demo-Hip-Hop/Rap" "Session 5" 180
+other_history "demo-Hip-Hop/Rap" "Session 5" 181
+other_history "demo-Hip-Hop/Rap" "Session 5" 182
+other_history "demo-Hip-Hop/Rap" "Session 5" 183
+other_playlist "demo-Hip-Hop/Rap" "Mix 6" 189
+other_playlist "demo-Hip-Hop/Rap" "Mix 6" 196
+other_history "demo-Hip-Hop/Rap" "Session 6" 187
+other_history "demo-Hip-Hop/Rap" "Session 6" 188
+other_history "demo-Hip-Hop/Rap" "Session 6" 189
+other_history "demo-Hip-Hop/Rap" "Session 6" 196
+other_playlist "demo-Turkish" "Mix 1" 126
+other_playlist "demo-Turkish" "Mix 1" 156
+other_playlist "demo-Alternative" "Mix 1" 128
+other_playlist "demo-Alternative" "Mix 1" 147
+other_playlist "demo-Arabesque" "Mix 1" 131
+other_playlist "demo-Arabesque" "Mix 1" 139
+other_playlist "demo-K-Pop" "Mix 1" 135
+other_playlist "demo-K-Pop" "Mix 1" 121
+other_playlist "demo-Pop/Rock" "Mix 1" 148
+other_playlist "demo-Pop/Rock" "Mix 1" 121
+other_playlist "demo-Reggae" "Mix 1" 149
+other_playlist "demo-Reggae" "Mix 1" 121

@@ -100,6 +100,41 @@ public final class Benchmark {
                 checksum += player.currentSong().id();
             }
         });
+        measureRecommendations(size);
+    }
+
+    private static void measureRecommendations(int size) {
+        Recommendations recommendations = new Recommendations();
+        for (int start = 1; start <= size; start += 5) {
+            String user = "listener " + start;
+            for (int id = start; id < start + 5 && id <= size; id++) {
+                recommendations.add("other_playlist", user, "Mix", id);
+            }
+            if (start > 1) {
+                recommendations.add("other_history", user, "Session", start - 1);
+                recommendations.add("other_history", user, "Session", start);
+                recommendations.add("other_history", user, "Session", start + 1);
+            }
+        }
+        PersonalHistory personal = new PersonalHistory();
+        personal.record(1);
+        personal.record(size / 2);
+        personal.record(size);
+        int matches = 0;
+        for (Recommendations.Candidate candidate : recommendations.recommend(personal)) {
+            if (candidate != null) {
+                matches++;
+            }
+        }
+        measure(size, "recommend", 1000, matches, () -> {
+            for (int index = 0; index < 1000; index++) {
+                for (Recommendations.Candidate candidate : recommendations.recommend(personal)) {
+                    if (candidate != null) {
+                        checksum += candidate.id() + candidate.score();
+                    }
+                }
+            }
+        });
     }
 
     private static void measure(int size, String name, int repetitions,
