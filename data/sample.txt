@@ -1,17 +1,23 @@
 MUSIC_STREAM_V1
-# Selected Billboard Global 200 tracks, chart dated 2026-12-19.
+# Selected Turkish-language tracks from Apple Music Top 100: Türkiye (December 2026).
 # IDs and play counts are local demo values; see docs/sample-data-sources.md.
-song 101 "Last Christmas" "Wham!" "Last Christmas - Single" 262 "Holiday" 7
-song 102 "All I Want for Christmas Is You" "Mariah Carey" "Merry Christmas" 241 "Holiday" 6
-song 103 "Stop The Wedding!" "Ashe" "The Girl Of Your Dreams" 198 "Pop" 0
-song 104 "Rockin' Around the Christmas Tree" "Brenda Lee" "Rockin' Around the Christmas Tree" 126 "Holiday" 5
-song 105 "Jingle Bell Rock" "Bobby Helms" "Jingle Bell Rock / Captain Santa Claus (And His Reindeer Space Patrol) - Single" 130 "Holiday" 4
-song 106 "Santa Tell Me" "Ariana Grande" "Santa Tell Me - Single" 204 "Holiday" 4
-song 107 "Underneath the Tree" "Kelly Clarkson" "Wrapped In Red" 229 "Holiday" 3
-song 108 "Let It Snow! Let It Snow! Let It Snow!" "Dean Martin" "The Dean Martin Christmas Album" 117 "Holiday" 3
-song 109 "Snowman" "Sia" "Everyday Is Christmas (Snowman Deluxe Edition)" 165 "Holiday" 2
-song 110 "It's the Most Wonderful Time of the Year" "Andy Williams" "The Andy Williams Christmas Album" 152 "Holiday" 2
-song 111 "Feliz Navidad" "José Feliciano" "Feliz Navidad" 181 "Holiday" 1
-song 112 "BbY WOW" "KAROL G, Judeline & rusowsky" "NO ME ARREPIENTO DE SENTIR TANTO" 225 "Latin" 1
-song 113 "Mistletoe" "Justin Bieber" "Under The Mistletoe (Deluxe Edition)" 182 "Holiday" 1
-song 114 "Sleigh Ride" "The Ronettes" "A Christmas Gift For You From Phil Spector" 186 "Holiday" 0
+song 101 "Kayıp Kalp" "BLOK3" "KAYIP PERSONA" 153 "Hip-Hop/Rap" 7
+song 102 "Sebebi Yar" "BLOK3" "KAYIP PERSONA" 186 "Hip-Hop/Rap" 6
+song 103 "Umrumdışı" "Mabel Matiz" "Umrumdışı - Single" 218 "Pop" 0
+song 104 "Kırgınım" "BLOK3" "KAYIP PERSONA" 160 "Hip-Hop/Rap" 5
+song 105 "Çok Güzel Gülüyorsun" "BLOK3, Poizi" "KAYIP PERSONA" 240 "Hip-Hop/Rap" 4
+song 106 "KUSURA BAKMA" "BLOK3" "KUSURA BAKMA - Single" 157 "Hip-Hop/Rap" 4
+song 107 "TRALALA" "manifest" "TRALALA - Single" 195 "Pop" 3
+song 108 "Hileli" "manifest, Ajda Pekkan" "Hileli - Single" 202 "Pop" 3
+song 109 "Toz Pembe" "manifest" "Toz Pembe - Single" 160 "Pop" 2
+song 110 "Değiştiremezsin Yazılmışsa" "BLOK3" "KAYIP PERSONA" 155 "Hip-Hop/Rap" 2
+song 111 "git" "BLOK3" "Virtüöz - EP" 158 "Hip-Hop/Rap" 1
+song 112 "napıyosun mesela ?" "BLOK3" "Virtüöz - EP" 185 "Hip-Hop/Rap" 1
+song 113 "Daha İyi" "manifest" "Daha İyi - Single" 198 "Pop" 1
+song 114 "Maraton" "Ati242" "Maraton - Single" 213 "Hip-Hop/Rap" 0
+song 115 "YIN YANG" "Motive" "YIN YANG - Single" 180 "Hip-Hop/Rap" 2
+song 116 "Keşke" "Ati242, BLOK3" "Keşke - Single" 207 "Hip-Hop/Rap" 3
+song 117 "İhanetten Geri Kalan" "Sezen Aksu" "Biraz Pop Biraz Sezen" 216 "Pop" 4
+song 118 "Ara Beni Lütfen" "Kenan Doğulu" "Festival" 279 "Pop" 2
+song 119 "Ha Leylim" "Mabel Matiz" "Ha Leylim - Single" 216 "Pop" 2
+song 120 "Acı Bal (Dedub Sessions II)" "Dedublüman, Sıla" "Acı Bal (Dedub Sessions II) - Single" 199 "Alternative" 1

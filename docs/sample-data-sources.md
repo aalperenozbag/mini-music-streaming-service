@@ -1,16 +1,7 @@
 # Sample Data Sources
 
-The 14 demo tracks are selected from the [Billboard Global 200 chart dated December 19, 2026](https://ca.billboard.com/charts/billboard-global-200/2026-12-19). The selection includes seasonal chart entries and two pop or Latin releases from 2026.
+The demo catalogue contains 20 Turkish-language tracks from the [Apple Music Top 100: Türkiye daily chart](https://music.apple.com/tr/playlist/top-100-t%C3%BCrkiye/pl.f3e0d6ef238542609572c18b0de1513b?l=tr), selected from a December 2026 snapshot. The selection includes tracks by multiple artists and uses the chart's song titles, release names and displayed durations.
 
-Track durations in seconds and release names correspond to the editions listed below. Genre labels are simplified for the application. The local numeric song IDs and initial play counts are synthetic values chosen to demonstrate catalogue operations and rankings. The application does not contain audio or streaming data.
+Genre labels are simplified for this demonstration. Apple Music's [KAYIP PERSONA album listing](https://music.apple.com/us/album/kayip-persona/6773420726), [Turkish pop highlights](https://music.apple.com/tr/playlist/zirvedekiler-t%C3%BCrk%C3%A7e-pop-2026/pl.a200c72f3d2b44c5a4613edb379c2689?l=tr), and [manifest Essentials](https://music.apple.com/us/playlist/manifest-essentials/pl.acd347c040004269b3ec300153ddf216) provide additional genre context.
 
-| IDs | Metadata source |
-| --- | --- |
-| 101, 102, 107, 113 | [Christmas Party Classics on Apple Music](https://music.apple.com/us/playlist/christmas-party-classics/pl.d48279b1246d4ffe8d3058af6a846578) |
-| 103 | [The Girl Of Your Dreams on Apple Music](https://music.apple.com/us/album/stop-the-wedding/6805240956?i=6805240960) |
-| 104, 105, 114 | [Holiday Soundtracks on Apple Music](https://music.apple.com/us/playlist/holiday-soundtracks/pl.04257c01bd1a4657a9532082a3288d93) |
-| 106 | [Holiday Hits on Apple Music](https://music.apple.com/us/playlist/holiday-hits/pl.6ea68024aeae49ca9e81eaac6ef929cf) |
-| 108, 110 | [Holiday Classics on Apple Music](https://music.apple.com/us/playlist/holiday-classics/pl.ce5358daaf6f4c28afef2f3ea2d854e5) |
-| 109 | [Everyday Is Christmas (Snowman Deluxe Edition) on Apple Music](https://music.apple.com/us/album/everyday-is-christmas-snowman-deluxe-edition/1660338864) |
-| 111 | [Feliz Navidad on Apple Music](https://music.apple.com/us/album/feliz-navidad/255615877) |
-| 112 | [NO ME ARREPIENTO DE SENTIR TANTO on Apple Music](https://music.apple.com/us/album/no-me-arrepiento-de-sentir-tanto/6796864741) |
+The catalogue contains 11 Hip-Hop/Rap tracks, eight Pop tracks and one Alternative track. The local IDs and initial play counts are simulated values for demonstrating catalogue operations and rankings. The application loads a fixed sample file and records subsequent simulated plays.
