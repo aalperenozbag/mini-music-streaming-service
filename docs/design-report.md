@@ -46,7 +46,7 @@ A direct in-place load would risk partially changing the catalogue after a malfo
 
 ## 7. Time and space complexity
 
-Let n be the number of songs, b the current song hash bucket capacity, m the length of one playlist, p the number of playlists, e the total number of playlist entries, h the number of recent songs, a and g the number of credited artists and genres, k the number of matching results and t the text size. Table costs assume bounded key lengths and exclude console formatting.
+Let n be the number of songs, b the current song hash bucket capacity, m the length of one playlist, p the number of playlists, e the total number of playlist entries, h the number of recent songs, a and g the number of credited artists and genres, k the number of matching results and t the text size. Let c be the combined bucket capacity of the artist and genre tables, and L the maximum serialized record length. Table costs assume bounded key lengths and exclude console formatting.
 
 | Operation | Best time | Average or expected time | Worst time | Auxiliary space |
 | --- | --- | --- | --- | --- |
@@ -67,10 +67,37 @@ Let n be the number of songs, b the current song hash bucket capacity, m the len
 | Play event including rank update and totals | O(log n) | O(log n) amortized | O(log n + a + g + h) | O(log n), plus resize space |
 | Exact search or autocomplete | O(1 + k) | O(log n + k) | O(log n + k) | O(log n) |
 | Top 10 overall or by genre | O(1) | O(log n + 10) | O(log n + 10) | O(log n) |
-| Save current state | O(b + p + e + h + t) | O(b + p + e + h + t) | O(b + p + e + h + t) | O(maximum record length) in memory, O(t) on disk |
+| Save current state | O(b + c + p + e + h + t) | O(b + c + p + e + h + t) | O(b + c + p + e + h + t) | O(L) in memory, O(t) on disk |
 | Load current state | O(t + n log n) | O(t + n log n + (p + e)p) | O(t + n² + (p + e)p + a² + g² + h²) for collisions | New state and O(log n) recursion |
 
 Playlist operation rows assume the correct playlist and song have already been located. Name lookup and song lookup add their respective costs. When shuffle is active on the edited queue, an additional O(m) time and space rebuild occurs once after the edit. Saving also scans the allocated buckets of the listening-total hash tables. The load row includes worst-case linear playlist-registry scans for each playlist or entry record. The persistent data structures occupy O(b + n + p + e + h + a + g) space, plus retained hash bucket capacity and stored strings.
+
+### Additional space by case
+
+The following table makes the memory costs explicit for best, typical and worst cases. It includes temporary allocations and new data-structure nodes created during an operation. The catalogue, playlist and history objects that already exist are included in the persistent space bound above.
+
+| Operation | Best additional space | Typical additional space | Worst additional space |
+| --- | --- | --- | --- |
+| Song ID lookup | O(1) | O(1) | O(1) |
+| Song addition | O(log n) | O(log n) | O(n) during hash-table growth |
+| Song metadata update | O(log n) | O(log n) | O(log n) |
+| Song removal | O(1) | O(log n) | O(log n + m) if the active shuffle order is rebuilt |
+| Playlist name lookup or creation | O(1) | O(1) | O(1) |
+| Append, positional insert, removal or move | O(1) | O(1) | O(1) |
+| Merge q entries | O(q + 1) | O(q + 1) | O(q + 1) |
+| Deduplicate m entries | O(1) for one distinct ID | O(u + 1) for u distinct IDs | O(m + 1) |
+| Next, previous or pause without generating a play event | O(1) | O(1) | O(1) |
+| Construct shuffle order | O(m) | O(m) | O(m) |
+| Recent membership or removal | O(1) | O(1) | O(1) |
+| Record recent history | O(1) | O(1) | O(h + 1) during hash-table growth |
+| Display recent history | O(1) | O(1) | O(1) |
+| Listening total lookup | O(1) | O(1) | O(1) |
+| Play event and rank update | O(1) | O(log n) | O(log n + h + a + g) with simultaneous table growth |
+| Exact search, autocomplete or chart read | O(1) | O(log n) | O(log n) |
+| Save | O(L) RAM, O(t) disk | O(L) RAM, O(t) disk | O(L) RAM, O(t) disk |
+| Load | O(n + p + e + h + a + g + t) | O(n + p + e + h + a + g + t) | O(n + p + e + h + a + g + t) |
+
+An active shuffle rebuild adds O(m) auxiliary space to the playlist edit rows. The recursion stack in AVL operations is bounded by tree height. Loading constructs the new state while retaining the current state until validation finishes. These bounds count the retained text and the newly allocated hash buckets and tree nodes.
 
 ## 8. Benchmark results and interpretation
 
